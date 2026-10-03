@@ -1,0 +1,75 @@
+import type { Experience } from "@/types";
+
+export const experience: Experience[] = [
+  {
+    role: "AI Engineer",
+    company: "Ran AI Pvt. Ltd.",
+    location: "Lahore, Pakistan",
+    start: "Aug 2025",
+    end: "Present",
+    current: true,
+    highlights: [
+      "Architect and deploy Generative AI and Agentic AI solutions, including RAG-based chatbots and conversational AI systems, for client-facing products.",
+      "Build production systems involving LLMs, RAG, intelligent automation, and AI-powered workflows across the full product development lifecycle.",
+      "Build scalable backend services and REST APIs using Django REST Framework and Node.js, integrating AI services with React frontends and relational databases.",
+      "Optimize NLP pipelines, automation workflows, and model inference.",
+    ],
+    tags: ["Generative AI", "Agentic AI", "LLMs", "RAG", "Django REST", "Node.js", "React"],
+  },
+  {
+    role: "Lab Engineer — Introduction to Data Science",
+    company: "Bahria University",
+    location: "Lahore, Pakistan",
+    start: "Sep 2025",
+    end: "Sep 2026",
+    current: true,
+    highlights: [
+      "Deliver practical lab sessions on Python, data preprocessing, visualization, and Power BI to BSCS undergraduate cohorts.",
+      "Translate advanced machine learning and deep learning concepts into hands-on projects and industry-relevant case studies.",
+      "Design coursework that bridges academic theory with production AI workflows, enhancing student job-readiness.",
+    ],
+    tags: ["Python", "Data Science", "Power BI", "Machine Learning", "Teaching"],
+  },
+  {
+    role: "AI/ML Intern",
+    company: "Synctom",
+    location: "Remote",
+    start: "May 2025",
+    end: "Jul 2025",
+    current: false,
+    highlights: [
+      "Developed and evaluated machine learning models for predictive analytics use cases, iterating on accuracy and latency.",
+      "Engineered data preprocessing and feature engineering pipelines to prepare datasets for production training.",
+      "Deployed trained models as REST services using FastAPI, enabling seamless integration into downstream applications.",
+    ],
+    tags: ["Machine Learning", "Feature Engineering", "FastAPI"],
+  },
+  {
+    role: "Full Stack Developer Intern",
+    company: "Sapphire Technologies",
+    location: "Lahore, Pakistan",
+    start: "Jul 2024",
+    end: "Dec 2024",
+    current: false,
+    highlights: [
+      "Built and maintained full-stack web applications using React, Node.js, and SQL, serving internal business workflows.",
+      "Integrated backend APIs and optimized data flow between frontend and backend layers, improving responsiveness.",
+      "Recognized as Best Intern for consistent delivery quality and initiative across multiple project sprints.",
+    ],
+    tags: ["React", "Node.js", "SQL"],
+  },
+  {
+    role: "Flutter Developer Intern",
+    company: "Bytewise Limited",
+    location: "Remote",
+    start: "Mar 2023",
+    end: "Jun 2023",
+    current: false,
+    highlights: [
+      "Developed cross-platform Android applications using Flutter with Firebase as the backend-as-a-service layer.",
+      "Collaborated on UI/UX design iterations and integrated authentication, real-time database, and storage modules.",
+      "Delivered a fully functional mobile application meeting all stakeholder requirements within the internship timeline.",
+    ],
+    tags: ["Flutter", "Firebase"],
+  },
+];
