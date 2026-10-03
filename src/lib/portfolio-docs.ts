@@ -3,6 +3,7 @@ import { certifications } from "@/data/certifications";
 import { education } from "@/data/education";
 import { experience } from "@/data/experience";
 import { about, expertise, exploring, personal } from "@/data/personal";
+import { publishedPosts } from "@/data/posts";
 import { projects } from "@/data/projects";
 import { research } from "@/data/research";
 import { skillCategories, skills } from "@/data/skills";
@@ -96,6 +97,17 @@ export function portfolioDocs(): PortfolioDoc[] {
         ),
       ].join(" "),
     },
+    ...(publishedPosts.length > 0
+      ? [
+          {
+            id: "writing",
+            title: "Writing",
+            text: publishedPosts
+              .map((post) => `"${post.title}" (${post.date}, /blog/${post.slug}): ${post.summary}`)
+              .join(" "),
+          },
+        ]
+      : []),
     {
       id: "skills",
       title: "Skills",

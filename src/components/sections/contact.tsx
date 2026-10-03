@@ -1,9 +1,10 @@
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Mail } from "lucide-react";
 import { Reveal } from "@/components/animations/reveal";
 import { ContactForm } from "@/components/sections/contact-form";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons";
 import { SceneSlot } from "@/components/three/scene-slot";
 import { contactConfigured } from "@/lib/contact-delivery";
+import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { CopyEmail } from "@/components/ui/copy-email";
 import { Section } from "@/components/ui/section-heading";
@@ -16,6 +17,7 @@ const profiles = [
 
 export function Contact() {
   const formEnabled = contactConfigured();
+  const bookingLink = process.env.NEXT_PUBLIC_CAL_LINK;
 
   return (
     <Section id="contact">
@@ -74,6 +76,20 @@ export function Contact() {
                   </li>
                 ))}
               </ul>
+
+              {/* Appears only once NEXT_PUBLIC_CAL_LINK is set (e.g. a Cal.com booking page). */}
+              {bookingLink && (
+                <ButtonLink
+                  href={bookingLink}
+                  variant="secondary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 w-full sm:w-auto"
+                >
+                  <CalendarDays className="size-4" />
+                  Book a 15-minute call
+                </ButtonLink>
+              )}
             </Reveal>
 
             <Reveal delay={0.1} className="rounded-card border border-line bg-bg/40 p-5 sm:p-7">

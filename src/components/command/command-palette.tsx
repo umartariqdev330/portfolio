@@ -15,6 +15,7 @@ import {
   SunMoon,
 } from "lucide-react";
 import { personal } from "@/data/personal";
+import { formatPostDate, publishedPosts } from "@/data/posts";
 import { projects } from "@/data/projects";
 import { OPEN_CHAT_EVENT, OPEN_PALETTE_EVENT } from "@/lib/events";
 import { ease } from "@/lib/motion";
@@ -115,6 +116,15 @@ export function CommandPalette({ chatEnabled }: { chatEnabled: boolean }) {
         keywords: [...project.tags, ...project.technologies].join(" "),
         icon: FolderGit2,
         run: () => router.push(`/projects/${project.slug}`),
+      })),
+      ...publishedPosts.map((post) => ({
+        id: `post-${post.slug}`,
+        group: "Projects" as const,
+        label: post.title,
+        hint: formatPostDate(post.date),
+        keywords: ["writing", "blog", "article", ...post.tags].join(" "),
+        icon: FileText,
+        run: () => router.push(`/blog/${post.slug}`),
       })),
       {
         id: "resume-view",

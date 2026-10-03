@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { publishedPosts } from "@/data/posts";
 import { projects } from "@/data/projects";
 import { siteUrl } from "@/lib/utils";
 
@@ -13,6 +14,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly" as const,
       priority: 0.7,
     })),
+    ...(publishedPosts.length > 0
+      ? [
+          {
+            url: `${siteUrl}/blog`,
+            lastModified,
+            changeFrequency: "weekly" as const,
+            priority: 0.7,
+          },
+          ...publishedPosts.map((post) => ({
+            url: `${siteUrl}/blog/${post.slug}`,
+            lastModified: new Date(post.date),
+            changeFrequency: "yearly" as const,
+            priority: 0.6,
+          })),
+        ]
+      : []),
     { url: `${siteUrl}/resume`, lastModified, changeFrequency: "yearly", priority: 0.5 },
   ];
 }

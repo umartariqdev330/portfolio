@@ -1,4 +1,11 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { ImageResponse } from "next/og";
+
+/** The monogram, inlined so the image renderer needs no network request. */
+const logo = `data:image/png;base64,${readFileSync(
+  path.join(process.cwd(), "public/images/brand/mark-light.png"),
+).toString("base64")}`;
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -53,18 +60,22 @@ export function renderOgImage({
           flex: 1,
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 14,
-            fontSize: 22,
-            color: colors.muted,
-            letterSpacing: 3,
-          }}
-        >
-          <div style={{ width: 12, height: 12, borderRadius: 9999, background: colors.accent }} />
-          {eyebrow.toUpperCase()}
+        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logo} width={56} height={54} alt="" />
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 14,
+              fontSize: 22,
+              color: colors.muted,
+              letterSpacing: 3,
+            }}
+          >
+            <div style={{ width: 12, height: 12, borderRadius: 9999, background: colors.accent }} />
+            {eyebrow.toUpperCase()}
+          </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div

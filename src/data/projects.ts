@@ -340,6 +340,10 @@ export const projects: Project[] = [
     title: "Depression Detection from Text",
     category: "NLP · Final Year Project",
     award: "2nd Position — Final Year Project Competition, Bahria University",
+    meta: [
+      { label: "Type", value: "Final Year Project" },
+      { label: "Institution", value: "Bahria University, Lahore" },
+    ],
     summary:
       "My final year project: an NLP system that classifies text into six categories using a hard-voting ensemble of a TF-IDF + LinearSVC model and a Word2Vec + BiLSTM model, served through a FastAPI backend and a Flutter application.",
     tags: ["NLP", "Deep Learning", "Machine Learning", "Flutter"],

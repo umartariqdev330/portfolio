@@ -44,6 +44,10 @@ export type Project = {
   /** What Umar personally built, from his CV. */
   contribution: string[];
   considerations: string[];
+  /** Scan-friendly facts: role, timeline, team size, status. Shown when present. */
+  meta?: { label: string; value: string }[];
+  /** How the system was evaluated — metrics, method, findings. Shown when present. */
+  evaluation?: { title: string; body: string }[];
   /** Only verified, documented results. */
   results?: { value: string; label: string }[];
   screenshots?: { src: string; alt: string }[];

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { ChatLauncher } from "@/components/chat/chat-launcher";
 import { CommandPalette } from "@/components/command/command-palette";
 import { Footer } from "@/components/layout/footer";
@@ -25,6 +26,9 @@ export const metadata: Metadata = {
   creator: personal.name,
   keywords: [
     "AI Engineer",
+    "AI Product Engineer",
+    "AI Researcher",
+    "Full Stack Developer",
     "Generative AI",
     "Agentic AI",
     "RAG",
@@ -33,6 +37,8 @@ export const metadata: Metadata = {
     "AI Automation",
     "Machine Learning",
     "AI Agents",
+    "Multi-Agent Systems",
+    "Deep Learning",
     personal.name,
   ],
   alternates: { canonical: "/" },
@@ -82,6 +88,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <CommandPalette chatEnabled={Boolean(process.env.GEMINI_API_KEY)} />
         </Providers>
         <JsonLd />
+        {/* Anonymous page analytics; inert unless deployed on Vercel with Analytics enabled. */}
+        <Analytics />
       </body>
     </html>
   );

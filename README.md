@@ -32,6 +32,7 @@ Copy `.env.example` to `.env.local`. All are optional — every feature degrades
 | `GEMINI_MODEL` | Optional preferred model; otherwise `gemini-3.8-flash` → `gemini-3.5-flash` → `gemini-2.5-flash` fallback. |
 | `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | Contact form delivers real email via [Resend](https://resend.com). |
 | `CONTACT_WEBHOOK_URL` | Alternative: contact form POSTs JSON to any webhook. |
+| `NEXT_PUBLIC_CAL_LINK` | Booking URL (e.g. a Cal.com page). When set, a "Book a 15-minute call" button appears in Contact. |
 | `GITHUB_TOKEN` | Optional; only raises the GitHub API rate limit for the GitHub section. |
 
 With no contact provider configured the form opens the visitor's email app — it never pretends a message was sent.
@@ -64,6 +65,8 @@ All content lives in `src/data/` — no UI changes needed:
 
 **Live AI Experiments** (`/api/demo/rag`, `/api/demo/analyze`): a real RAG pipeline (BM25 retrieval over the portfolio documents → grounded, cited Gemini answer) and a schema-constrained JSON analyser. All AI calls are server-side, validated, same-origin only and rate-limited.
 
+**Writing (blog)**: posts are MDX. To publish one: add an entry to `src/data/posts.ts`, then create `src/app/blog/<slug>/page.mdx` starting with `export const metadata = postMetadata("<slug>");` followed by the article. Styling comes from `src/mdx-components.tsx`. With no published posts the blog is hidden from the nav, palette and sitemap, and `/blog` returns 404 — an empty blog never ships. Set `draft: true` to keep a post hidden while writing.
+
 **Command palette**: `Ctrl/⌘ + K` — sections, case studies, resume, links, theme, and the assistant.
 
 **GitHub section**: repositories listed in `src/data/github.ts`, with live stats from the GitHub API (cached 24 h; falls back to a profile link).
@@ -71,6 +74,8 @@ All content lives in `src/data/` — no UI changes needed:
 **AI assistant**: its knowledge is generated from these same data files (`src/lib/portfolio-docs.ts`, shared with the RAG demo), so it stays in sync with the site automatically. It is instructed to answer only about Umar and never invent facts. Requests go through `/api/chat` (same-origin check, input limits, best-effort per-IP rate limit).
 
 **3D scenes** (`src/components/three/`) are decorative supplements — every fact they show also exists as HTML. Each scene is its own chunk loaded only as it approaches the viewport, pauses when offscreen, lowers density on small/low-power devices, renders a static composition for reduced motion, reads its colours from the theme tokens, and falls back to a static SVG when WebGL is unavailable or a scene errors. Graph data lives in `src/data/ecosystem.ts`.
+
+**Case studies** support two optional fields that render only when filled in: `meta` (role, timeline, team size, status — shown as a fact strip) and `evaluation` (how the system was measured). Add them in `src/data/projects.ts`.
 
 **Architecture diagrams** are data: a list of `stages`, each holding one or more parallel nodes.
 Consecutive stages connect automatically (lane-to-lane when counts match, otherwise fan-out/fan-in).

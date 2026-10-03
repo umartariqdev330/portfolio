@@ -22,6 +22,7 @@ export const personal = {
 export const about = [
   "I am an AI Engineer focused on building practical AI systems using Generative AI, Agentic AI, RAG, NLP, and intelligent automation.",
   "I work on production-oriented AI solutions including AI agents, conversational systems, automation workflows, retrieval-based systems, and backend APIs. Alongside industry work, I teach Introduction to Data Science at Bahria University and continue my academic work in Artificial Intelligence.",
+  "I work as an AI product engineer and researcher: building full-stack AI products end to end — from LLM, RAG and multi-agent pipelines to the APIs, databases and interfaces around them — while publishing research on agentic RAG, LLM fine-tuning systems and NLP.",
   "My focus is turning modern AI technologies into reliable systems that solve real-world problems.",
 ];
 

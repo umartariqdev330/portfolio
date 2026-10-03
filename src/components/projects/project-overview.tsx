@@ -16,6 +16,17 @@ export function ProjectOverview({ project }: { project: Project }) {
 
   return (
     <Container className="space-y-20 pb-20 sm:space-y-24">
+      {project.meta && project.meta.length > 0 && (
+        <dl className="grid gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {project.meta.map((item) => (
+            <div key={item.label} className="bg-surface p-5">
+              <dt className="label">{item.label}</dt>
+              <dd className="mt-2 font-medium">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
       <div className="grid gap-5 md:grid-cols-2">
         <Block index={next()} title="Problem">
           <p>{project.problem}</p>
@@ -89,6 +100,24 @@ export function ProjectOverview({ project }: { project: Project }) {
           </div>
         </div>
       </Part>
+
+      {project.evaluation && project.evaluation.length > 0 && (
+        <Part
+          index={next()}
+          title="Evaluation"
+          description="How the system was measured, and what the numbers showed."
+        >
+          <ol className="grid gap-5 sm:grid-cols-2">
+            {project.evaluation.map((step, i) => (
+              <Reveal as="li" key={step.title} delay={0.05 * (i % 2)} className="card p-6">
+                <p className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="mt-3 text-lg font-semibold tracking-tight">{step.title}</h3>
+                <p className="mt-2 leading-relaxed text-fg-muted">{step.body}</p>
+              </Reveal>
+            ))}
+          </ol>
+        </Part>
+      )}
 
       {project.results && (
         <Part index={next()} title="Results" description="Documented figures for this project.">
