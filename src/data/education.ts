@@ -2,14 +2,14 @@ import type { Education } from "@/types";
 
 export const education: Education[] = [
   {
-    degree: "MS Artificial Intelligence",
+    degree: "MS in Artificial Intelligence",
     institution: "Bahria University, Lahore",
     period: "2025 – Present",
-    status: "Currently pursuing",
-    detail: "GPA 3.56",
+    status: "In progress",
+    detail: "CGPA 3.42",
   },
   {
-    degree: "BS Computer Science",
+    degree: "BS in Computer Science",
     institution: "Bahria University, Lahore",
     period: "2021 – 2025",
     detail: "CGPA 3.59",

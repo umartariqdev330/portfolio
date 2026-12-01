@@ -1,105 +1,197 @@
-import { ArrowRight, Download, FileText, MapPin } from "lucide-react";
-import { ArchitectureDiagram } from "@/components/projects/architecture-diagram";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Award,
+  Briefcase,
+  Cpu,
+  Download,
+  FileText,
+  MapPin,
+} from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { SocialLinks } from "@/components/ui/social-links";
-import { personal, systemDiagram } from "@/data/personal";
+import { about, personal } from "@/data/personal";
+import { research } from "@/data/research";
 import { hasResume } from "@/lib/resume";
 
 export function Hero() {
   const resumeReady = hasResume();
 
   return (
-    <section
-      id="hero"
-      className="relative overflow-hidden pt-28 pb-16 sm:pt-36 lg:flex lg:min-h-[88dvh] lg:items-center lg:pb-20"
-    >
-      {/* Ambient background: fine grid + one slow gradient glow */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="bg-grid absolute inset-0" />
-        <div className="absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 animate-drift rounded-full bg-[radial-gradient(closest-side,var(--glow-1),var(--glow-2)_55%,transparent)] blur-2xl" />
-      </div>
+    <section id="hero" className="pt-24 pb-10 sm:pt-28 sm:pb-14">
+      <Container>
+        {/* Top Bento Row: Identity (8 cols) + Portrait (4 cols) */}
+        <div className="grid gap-4 lg:grid-cols-12">
+          <div className="bento-card animate-rise flex flex-col justify-between p-6 sm:p-9 lg:col-span-8">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-2/80 px-3 py-1 text-xs font-medium text-fg">
+                  <span className="relative flex size-2" aria-hidden>
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-60" />
+                    <span className="relative inline-flex size-2 rounded-full bg-signal" />
+                  </span>
+                  {personal.currentRole.title} · {personal.currentRole.company}
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-fg-subtle">
+                  <MapPin className="size-3.5" aria-hidden />
+                  {personal.location}
+                </span>
+              </div>
 
-      <Container className="relative grid items-center gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
-        <div>
-          <div className="animate-rise">
-            <p className="label inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/60 px-3 py-1.5">
-              <span className="size-1.5 rounded-full bg-accent" aria-hidden />
-              AI Engineering
-              <span className="hidden text-line-strong sm:inline" aria-hidden>
-                /
-              </span>
-              <span className="hidden text-fg-muted sm:inline">Generative AI · Agents · RAG</span>
-            </p>
+              <h1 className="display-heading mt-7 text-4xl leading-[1.03] text-fg sm:text-5xl lg:text-[3.4rem]">
+                {personal.name}
+              </h1>
+
+              <p className="mt-4 max-w-2xl text-lg font-medium leading-snug text-fg/85 sm:text-xl">
+                {personal.headline}
+              </p>
+
+              <p
+                id="about"
+                className="mt-4 max-w-2xl text-[0.96rem] leading-relaxed text-pretty text-fg-muted"
+              >
+                {about[1]}
+              </p>
+            </div>
+
+            <div className="mt-8 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <ButtonLink href="/#work">
+                  Explore Work
+                  <ArrowRight className="size-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+                </ButtonLink>
+                <ButtonLink
+                  href={resumeReady ? personal.resumePath : "/resume"}
+                  variant="secondary"
+                  {...(resumeReady && { download: true })}
+                >
+                  <Download className="size-4" />
+                  Resume
+                </ButtonLink>
+                <ButtonLink href="/resume" variant="ghost" className="px-3.5">
+                  <FileText className="size-4" />
+                  View
+                </ButtonLink>
+              </div>
+              <SocialLinks />
+            </div>
           </div>
 
-          <div className="animate-rise" style={{ animationDelay: "50ms" }}>
-            <h1 className="mt-7 text-[2.6rem] leading-[1.02] font-semibold tracking-[-0.035em] sm:text-6xl lg:text-7xl">
-              {personal.name}
-            </h1>
-          </div>
-          <div className="animate-rise" style={{ animationDelay: "100ms" }}>
-            <p className="text-gradient mt-4 text-2xl leading-tight font-medium tracking-tight sm:text-3xl">
-              {personal.headline}
-            </p>
-          </div>
-          <div className="animate-rise" style={{ animationDelay: "150ms" }}>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-pretty text-fg-muted sm:text-lg">
-              {personal.intro}
-            </p>
-          </div>
-
-          <div
-            style={{ animationDelay: "200ms" }}
-            className="mt-9 flex animate-rise flex-col gap-3 sm:flex-row"
+          <figure
+            className="bento-card animate-rise group relative min-h-[360px] overflow-hidden sm:min-h-[420px] lg:col-span-4 lg:min-h-0"
+            style={{ animationDelay: "60ms" }}
           >
-            <ButtonLink href="/#work">
-              View My Work
-              <ArrowRight className="size-4 transition-transform duration-150 group-hover:translate-x-0.5" />
-            </ButtonLink>
-            <ButtonLink
-              href={resumeReady ? personal.resumePath : "/resume"}
-              variant="secondary"
-              {...(resumeReady && { download: true })}
-            >
-              <Download className="size-4" />
-              Download Resume
-            </ButtonLink>
-            <ButtonLink href="/resume" variant="ghost">
-              <FileText className="size-4" />
-              View Resume
-            </ButtonLink>
-          </div>
-
-          <div
-            style={{ animationDelay: "250ms" }}
-            className="mt-10 flex animate-rise flex-wrap items-center gap-x-6 gap-y-4"
-          >
-            <SocialLinks />
-            <p className="flex items-center gap-2 text-sm text-fg-subtle">
-              <MapPin className="size-4" aria-hidden />
-              {personal.location}
-            </p>
-          </div>
+            <Image
+              src={personal.portrait}
+              alt={`Portrait of ${personal.name}`}
+              fill
+              priority
+              sizes="(min-width: 1024px) 360px, 100vw"
+              className="object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/75 via-black/30 to-transparent"
+            />
+            <figcaption className="absolute inset-x-3.5 bottom-3.5 rounded-xl border border-white/15 bg-black/45 px-4 py-3 text-white backdrop-blur-md">
+              <p className="text-sm font-semibold tracking-tight">{personal.name}</p>
+              <p className="mt-0.5 text-xs text-white/75">
+                MS Artificial Intelligence · Bahria University
+              </p>
+            </figcaption>
+          </figure>
         </div>
 
-        <div className="animate-rise" style={{ animationDelay: "150ms" }}>
-          <div className="glass rounded-card p-2 shadow-card">
-            <div className="flex items-center justify-between border-b border-line px-3 pt-1 pb-3">
-              <div className="flex gap-1.5" aria-hidden>
-                <span className="size-2.5 rounded-full bg-line-strong" />
-                <span className="size-2.5 rounded-full bg-line-strong" />
-                <span className="size-2.5 rounded-full bg-line-strong" />
-              </div>
-              <p className="font-mono text-xs text-fg-subtle">system.overview</p>
-            </div>
-            <div className="p-3 sm:p-5">
-              <ArchitectureDiagram
-                diagram={systemDiagram}
-                label="How the AI systems I build fit together"
+        {/* Bottom Bento Row: 3 High-Signal Context Cards */}
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
+          <Link
+            href="/#experience"
+            className="bento-card-interactive animate-rise group flex flex-col justify-between p-6"
+            style={{ animationDelay: "100ms" }}
+          >
+            <div className="flex items-center justify-between">
+              <span className="grid size-10 place-items-center rounded-xl border border-line bg-surface-2 text-accent">
+                <Briefcase className="size-4" aria-hidden />
+              </span>
+              <ArrowUpRight
+                className="size-4 text-fg-subtle transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg"
+                aria-hidden
               />
             </div>
+            <div className="mt-5">
+              <p className="label">Industry &amp; Teaching</p>
+              <p className="mt-1.5 text-base font-semibold tracking-tight text-fg">
+                AI Engineer &amp; Lab Instructor
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">
+                Shipping production voice &amp; RAG agents at {personal.currentRole.company} and
+                teaching Data Science labs at Bahria University.
+              </p>
+            </div>
+          </Link>
+
+          <div
+            className="bento-card animate-rise flex flex-col justify-between p-6"
+            style={{ animationDelay: "140ms" }}
+          >
+            <div className="flex items-center justify-between">
+              <span className="grid size-10 place-items-center rounded-xl border border-line bg-surface-2 text-accent">
+                <Cpu className="size-4" aria-hidden />
+              </span>
+              <span className="font-mono text-[0.7rem] text-fg-subtle">Core Focus</span>
+            </div>
+            <div className="mt-5">
+              <p className="label">Specializations</p>
+              <ul className="mt-3 flex flex-wrap gap-1.5">
+                {[...personal.focus, "NLP", "Voice AI", "Multi-Agent"].map((item) => (
+                  <li
+                    key={item}
+                    className="rounded-full border border-line bg-surface-2/80 px-2.5 py-1 text-xs font-medium text-fg"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
+
+          <Link
+            href="/#research"
+            className="bento-card-interactive animate-rise group flex flex-col justify-between p-6"
+            style={{ animationDelay: "180ms" }}
+          >
+            <div className="flex items-center justify-between">
+              <span className="grid size-10 place-items-center rounded-xl border border-line bg-surface-2 text-accent">
+                <Award className="size-4" aria-hidden />
+              </span>
+              <ArrowUpRight
+                className="size-4 text-fg-subtle transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg"
+                aria-hidden
+              />
+            </div>
+            <div className="mt-5">
+              <p className="label">Research &amp; Recognition</p>
+              <dl className="mt-3 grid grid-cols-3 gap-2">
+                <div className="rounded-xl border border-line bg-surface-2/50 px-3 py-2.5">
+                  <dt className="text-[0.68rem] text-fg-subtle">Papers</dt>
+                  <dd className="mt-0.5 text-lg font-semibold tracking-tight text-fg">
+                    {research.length}
+                  </dd>
+                </div>
+                <div className="rounded-xl border border-line bg-surface-2/50 px-3 py-2.5">
+                  <dt className="text-[0.68rem] text-fg-subtle">Focus</dt>
+                  <dd className="mt-0.5 text-lg font-semibold tracking-tight text-fg">RAG</dd>
+                </div>
+                <div className="rounded-xl border border-line bg-surface-2/50 px-3 py-2.5">
+                  <dt className="text-[0.68rem] text-fg-subtle">Degree</dt>
+                  <dd className="mt-0.5 text-lg font-semibold tracking-tight text-fg">MS AI</dd>
+                </div>
+              </dl>
+            </div>
+          </Link>
         </div>
       </Container>
     </section>

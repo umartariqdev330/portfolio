@@ -22,13 +22,13 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={cycleTheme}
       title="Theme: light → dark → system"
       className={cn(
-        "grid size-11 place-items-center rounded-control border border-line text-fg-muted transition-colors duration-150 hover:border-line-strong hover:bg-surface-2 hover:text-fg",
+        "grid size-9 place-items-center rounded-control border border-line text-fg-muted transition-colors duration-150 hover:border-line-strong hover:bg-surface-2 hover:text-fg",
         className,
       )}
     >
-      <Sun className="hidden size-[18px] pref-light:block" aria-hidden />
-      <Moon className="hidden size-[18px] pref-dark:block" aria-hidden />
-      <Monitor className="hidden size-[18px] pref-system:block" aria-hidden />
+      <Sun className="hidden size-4 pref-light:block" aria-hidden />
+      <Moon className="hidden size-4 pref-dark:block" aria-hidden />
+      <Monitor className="hidden size-4 pref-system:block" aria-hidden />
       <span className="sr-only">
         Change theme. Current:
         <span className="hidden pref-light:inline"> light</span>

@@ -13,10 +13,10 @@ export function ProjectNavigation({ slug }: { slug: string }) {
   return (
     <Container className="pb-24">
       <section aria-labelledby="related-heading" className="border-t border-line pt-16">
-        <h2 id="related-heading" className="text-2xl font-semibold tracking-tight">
+        <h2 id="related-heading" className="display-heading text-3xl text-fg">
           Related Projects
         </h2>
-        <ul className="mt-8 grid gap-5 md:grid-cols-2">
+        <ul className="mt-8 grid gap-6 md:grid-cols-2">
           {related.map((project) => (
             <li key={project.slug}>
               <ProjectCard project={project} />

@@ -11,14 +11,14 @@ export function LogoMark({ className }: { className?: string }) {
         src="/images/brand/mark-dark.png"
         alt=""
         fill
-        sizes="48px"
+        sizes="40px"
         className="object-contain dark:hidden"
       />
       <Image
         src="/images/brand/mark-light.png"
         alt=""
         fill
-        sizes="48px"
+        sizes="40px"
         className="hidden object-contain dark:block"
       />
     </span>
@@ -29,10 +29,10 @@ export function Logo() {
   return (
     <Link
       href="/"
-      className="flex items-center gap-2.5 rounded-md"
+      className="flex items-center gap-2.5 rounded-lg text-fg transition-opacity hover:opacity-80"
       aria-label={`${personal.name} — home`}
     >
-      <LogoMark className="size-9" />
+      <LogoMark className="size-7" />
       <span className="text-sm font-semibold tracking-tight">
         <span className="hidden sm:inline">Muhammad </span>Umar Tariq
       </span>

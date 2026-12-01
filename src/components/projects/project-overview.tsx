@@ -203,7 +203,7 @@ function Part({
     <section aria-labelledby={`part-${index}`}>
       <Reveal className="mb-8">
         <p className="font-mono text-xs text-accent">{index}</p>
-        <h2 id={`part-${index}`} className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+        <h2 id={`part-${index}`} className="display-heading mt-2 text-3xl text-fg sm:text-4xl">
           {title}
         </h2>
         {description && <p className="mt-2 text-fg-muted">{description}</p>}

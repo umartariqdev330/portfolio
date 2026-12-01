@@ -7,30 +7,33 @@ export const research: Research[] = [
       "An Agentic Hybrid RAG Framework for Intelligent University Policy Navigation: A Multi-LLM Comparative Study with RAGAS Evaluation",
     area: "Agentic AI · RAG",
     description:
-      "Proposes an agentic, hybrid retrieval-augmented generation framework for navigating university policy documents, compares multiple LLMs within it, and evaluates answer quality with the RAGAS framework.",
-    topics: ["Agentic RAG", "Hybrid Retrieval", "Multi-LLM Comparison", "RAGAS"],
+      "Proposes an agentic, hybrid retrieval-augmented generation framework for navigating university policy documents across multiple LLMs. Outperformed dense-only retrieval by 0.17 points on average across RAGAS metrics.",
+    topics: ["Agentic RAG", "Hybrid Retrieval", "Multi-LLM", "RAGAS"],
+    status: "IEEE IBCAST 2026",
   },
   {
     title:
-      "Spot-Energy-Aware Checkpointing for Reliable and Cost-Efficient Cloud-Based LLM Fine-Tuning",
+      "Spot-Energy-Aware Check-pointing for Reliable and Cost-Efficient Cloud-Based LLM Fine-Tuning",
     area: "LLM Systems · Cloud Computing",
     description:
-      "Studies checkpointing for LLM fine-tuning on interruptible cloud spot instances. The aim is to decide when to save training state so that preemptions lose minimal progress, while accounting for the compute cost and energy overhead that frequent checkpointing introduces.",
-    topics: ["LLM Fine-Tuning", "Checkpointing", "Spot Instances", "Energy Efficiency"],
-  },
-  {
-    title: "Hybrid AI-Based Software Framework for Early Detection and Monitoring of Depression",
-    area: "NLP · Deep Learning",
-    description:
-      "A hybrid AI-based software framework for the early detection and monitoring of depression, combining machine learning and deep learning techniques.",
-    topics: ["Hybrid AI", "Depression Detection", "NLP", "Monitoring"],
-    status: "Under review",
+      "Studies checkpointing strategies for LLM fine-tuning on interruptible cloud spot instances, balancing preemption resilience against compute cost and energy overhead.",
+    topics: ["LLM Fine-Tuning", "Checkpointing", "Spot Instances", "Cloud"],
+    status: "IEEE ICECE 2025",
   },
   {
     title: "ML-Powered Intrusion Detection Framework for Secure Wireless Sensor Networks",
     area: "Machine Learning · Network Security",
     description:
-      "Applies machine learning to identify malicious activity in wireless sensor networks, where nodes have tight energy, memory, and compute budgets. The work focuses on classifying network behaviour as normal or attack traffic while keeping detection practical for resource-constrained environments.",
+      "Applies machine learning to detect malicious activity in resource-constrained wireless sensor networks, keeping classification practical under tight energy, memory, and compute budgets.",
     topics: ["Intrusion Detection", "Classification", "WSN", "Security"],
+    status: "IEEE ICOSST 2025",
+  },
+  {
+    title: "Hybrid AI-Based Software Framework for Early Detection and Monitoring of Depression",
+    area: "NLP · Deep Learning",
+    description:
+      "A hybrid AI-based software framework for early detection and monitoring of depression from text, combining classical machine learning and deep learning models.",
+    topics: ["Hybrid AI", "Depression Detection", "NLP", "BiLSTM"],
+    status: "Under review",
   },
 ];

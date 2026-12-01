@@ -1,10 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { ProjectCard } from "@/components/projects/project-card";
 import { projectDomains } from "@/data/projects";
-import { ease } from "@/lib/motion";
 import type { Project, ProjectDomain } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -20,28 +18,31 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
       <div
         role="group"
         aria-label="Filter projects by area"
-        className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:px-0"
+        className="inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-surface p-1 shadow-xs"
       >
         {filters.map((item) => {
           const count =
             item === "All"
               ? projects.length
               : projects.filter((p) => p.domains.includes(item)).length;
+          const active = filter === item;
           return (
             <button
               key={item}
               type="button"
-              aria-pressed={filter === item}
+              aria-pressed={active}
               onClick={() => setFilter(item)}
               className={cn(
-                "flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-4 font-mono text-xs tracking-wide transition-colors duration-150",
-                filter === item
-                  ? "border-accent/40 bg-accent-soft text-accent"
-                  : "border-line text-fg-muted hover:border-line-strong hover:text-fg",
+                "flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-150",
+                active
+                  ? "bg-fg text-bg"
+                  : "text-fg-muted hover:bg-surface-2 hover:text-fg",
               )}
             >
-              {item}
-              <span className="text-fg-subtle">{count}</span>
+              <span>{item}</span>
+              <span className={cn("font-mono text-[0.68rem]", active ? "text-bg/75" : "text-fg-subtle")}>
+                {count}
+              </span>
             </button>
           );
         })}
@@ -52,21 +53,12 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
         {filter !== "All" && ` in ${filter}`}.
       </p>
 
-      <ul className="mt-10 grid gap-5 md:grid-cols-2">
-        <AnimatePresence mode="popLayout" initial={false}>
-          {visible.map((project) => (
-            <motion.li
-              key={project.slug}
-              layout
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.35, ease }}
-            >
-              <ProjectCard project={project} headingLevel="h2" />
-            </motion.li>
-          ))}
-        </AnimatePresence>
+      <ul className="mt-8 grid gap-5 md:grid-cols-2">
+        {visible.map((project) => (
+          <li key={project.slug}>
+            <ProjectCard project={project} headingLevel="h2" />
+          </li>
+        ))}
       </ul>
     </>
   );

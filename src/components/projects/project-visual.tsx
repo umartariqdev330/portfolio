@@ -10,11 +10,10 @@ export function ProjectVisual({ type, className }: { type: VisualType; className
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-xl border border-line bg-bg/60 transition-transform duration-700 ease-out-expo group-hover:scale-[1.02]",
+        "relative overflow-hidden rounded-xl border border-line bg-surface-2/60 transition-transform duration-500 ease-out-expo group-hover:scale-[1.015]",
         className,
       )}
     >
-      <div aria-hidden className="bg-grid absolute inset-0 opacity-60" />
       <svg viewBox="0 0 400 240" className="relative h-full w-full" aria-hidden>
         <Visual />
       </svg>

@@ -31,9 +31,9 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? "Close menu" : "Open menu"}
-        className="grid size-11 place-items-center rounded-control border border-line text-fg transition-colors hover:bg-surface-2"
+        className="grid size-9 place-items-center rounded-full border border-line text-fg transition-colors hover:bg-surface-2"
       >
-        {open ? <X className="size-5" /> : <Menu className="size-5" />}
+        {open ? <X className="size-4" /> : <Menu className="size-4" />}
       </button>
 
       <AnimatePresence>

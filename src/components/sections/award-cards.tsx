@@ -3,12 +3,12 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Award, Expand, X } from "lucide-react";
+import { Expand, X } from "lucide-react";
 import { ease } from "@/lib/motion";
 import type { Achievement } from "@/types";
 import { cn } from "@/lib/utils";
 
-/** The awards grid. Cards with a photo open it full size in a lightbox. */
+/** Bento awards grid. Cards with a photo open full size in a lightbox. */
 export function AwardCards({ awards }: { awards: Achievement[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const withPhotos = awards.filter((award) => award.photo);
@@ -38,7 +38,10 @@ export function AwardCards({ awards }: { awards: Achievement[] }) {
         {awards.map((award) => {
           const photoIndex = withPhotos.indexOf(award);
           return (
-            <li key={award.title + award.context} className="card flex flex-col overflow-hidden">
+            <li
+              key={award.title + award.context}
+              className="bento-card-interactive flex flex-col overflow-hidden"
+            >
               {award.photo && (
                 <button
                   type="button"
@@ -47,30 +50,27 @@ export function AwardCards({ awards }: { awards: Achievement[] }) {
                     setOpenIndex(photoIndex);
                   }}
                   aria-label={`View photo: ${award.title} — ${award.context}`}
-                  className="group relative block aspect-[4/3] overflow-hidden border-b border-line"
+                  className="group relative block aspect-[4/3] overflow-hidden border-b border-line bg-surface-2"
                 >
                   <Image
                     src={award.photo.src}
                     alt={award.photo.alt}
                     fill
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
+                    className="object-cover transition-transform duration-500 ease-out-expo group-hover:scale-105"
                   />
                   <span
                     aria-hidden
-                    className="absolute right-2 bottom-2 grid size-8 place-items-center rounded-lg border border-white/25 bg-black/40 text-white opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                    className="absolute right-2.5 bottom-2.5 grid size-8 place-items-center rounded-full border border-white/25 bg-black/50 text-white opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
                   >
-                    <Expand className="size-4" />
+                    <Expand className="size-3.5" />
                   </span>
                 </button>
               )}
-              <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-center justify-between gap-3">
-                  <Award className="size-5 text-accent" aria-hidden />
-                  <span className="label text-[0.65rem]">{award.category}</span>
-                </div>
-                <p className="mt-4 text-lg font-semibold tracking-tight">{award.title}</p>
-                <p className="mt-1 text-sm text-fg-muted">{award.context}</p>
+              <div className="flex flex-1 flex-col p-4">
+                <p className="label text-[0.65rem] text-accent">{award.category}</p>
+                <p className="mt-1.5 text-sm font-semibold tracking-tight text-fg">{award.title}</p>
+                <p className="mt-1 text-xs leading-relaxed text-fg-muted">{award.context}</p>
               </div>
             </li>
           );
@@ -88,7 +88,7 @@ export function AwardCards({ awards }: { awards: Achievement[] }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease }}
             onClick={() => setOpenIndex(null)}
-            className="fixed inset-0 z-[80] flex flex-col items-center justify-center gap-4 bg-bg/90 p-4 backdrop-blur-sm sm:p-8"
+            className="fixed inset-0 z-[80] flex flex-col items-center justify-center gap-4 bg-bg/90 p-4 backdrop-blur-md sm:p-8"
           >
             <Image
               src={open.photo.src}
@@ -98,8 +98,7 @@ export function AwardCards({ awards }: { awards: Achievement[] }) {
               sizes="90vw"
               onClick={(e) => e.stopPropagation()}
               className={cn(
-                "max-h-[75vh] w-auto rounded-card border border-line-strong object-contain",
-                "shadow-card",
+                "max-h-[75vh] w-auto rounded-card border border-line-strong object-contain shadow-card-hover",
               )}
             />
             <p className="max-w-lg text-center text-sm text-fg-muted">
@@ -110,9 +109,9 @@ export function AwardCards({ awards }: { awards: Achievement[] }) {
               autoFocus
               onClick={() => setOpenIndex(null)}
               aria-label="Close photo"
-              className="absolute top-4 right-4 grid size-11 place-items-center rounded-control border border-line bg-surface text-fg-muted transition-colors hover:text-fg"
+              className="absolute top-4 right-4 grid size-10 place-items-center rounded-full border border-line bg-surface text-fg-muted shadow-card transition-colors hover:text-fg"
             >
-              <X className="size-5" />
+              <X className="size-4" />
             </button>
           </motion.div>
         )}

@@ -5,7 +5,6 @@
  */
 const MODELS = [
   ...(process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : []),
-  "gemini-3.8-flash",
   "gemini-3.5-flash",
   "gemini-2.5-flash",
 ].filter((model, i, all) => all.indexOf(model) === i);

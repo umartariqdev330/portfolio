@@ -4,9 +4,9 @@ export const personal = {
   name: "Muhammad Umar Tariq",
   firstName: "Umar",
   role: "AI Engineer",
-  headline: "AI Engineer Building Intelligent Systems",
+  headline: "AI Engineer · Generative AI, LLMs & Agentic Systems",
   intro:
-    "I build production-ready AI systems using Generative AI, Agentic AI, RAG, NLP, and intelligent automation to solve real-world problems.",
+    "AI Engineer building and deploying production RAG, voice AI, and multi-agent applications with FastAPI, Django, LangGraph, and AWS.",
   location: "Lahore, Pakistan",
   email: "umartariq.dev@gmail.com",
   github: "https://github.com/umartariqdev330",

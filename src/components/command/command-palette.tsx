@@ -33,15 +33,11 @@ type Command = {
 };
 
 const SECTIONS = [
-  ["about", "About"],
-  ["expertise", "Expertise — what I build"],
+  ["hero", "Introduction & about"],
   ["work", "Selected work"],
-  ["experience", "Experience"],
-  ["skills", "Skills & stack"],
-  ["research", "Research & publications"],
-  ["github", "GitHub"],
-  ["education", "Education"],
-  ["achievements", "Achievements & certifications"],
+  ["experience", "Experience & education"],
+  ["research", "Research & recognition"],
+  ["skills", "Capabilities, stack & GitHub"],
   ["contact", "Contact"],
 ] as const;
 
@@ -358,12 +354,12 @@ export function CommandButton({ className }: { className?: string }) {
       aria-label="Search the portfolio (Ctrl K)"
       aria-keyshortcuts="Control+K Meta+K"
       className={cn(
-        "flex h-11 items-center gap-2 rounded-control border border-line px-3 text-sm text-fg-muted transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-fg",
+        "flex h-9 items-center gap-2 rounded-control border border-line px-2.5 text-sm text-fg-muted transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-fg",
         className,
       )}
     >
-      <Search className="size-4" aria-hidden />
-      <kbd className="font-mono text-[0.7rem] text-fg-subtle">⌘K</kbd>
+      <Search className="size-3.5" aria-hidden />
+      <kbd className="font-mono text-[0.68rem] text-fg-subtle">⌘K</kbd>
     </button>
   );
 }

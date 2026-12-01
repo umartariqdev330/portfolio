@@ -18,16 +18,17 @@ export default function BlogPage() {
   if (publishedPosts.length === 0) notFound();
 
   return (
-    <div className="relative pt-32 pb-24 sm:pt-40">
-      <div aria-hidden className="bg-grid pointer-events-none absolute inset-x-0 top-0 h-96" />
-      <Container className="relative">
-        <p className="label flex items-center gap-3">
+    <div className="pt-28 pb-24 sm:pt-36">
+      <Container>
+        <p className="label flex items-center gap-2.5">
           <span className="text-accent">Writing</span>
-          <span aria-hidden className="h-px w-8 bg-line-strong" />
+          <span aria-hidden className="text-fg-subtle/60">
+            /
+          </span>
           {publishedPosts.length} {publishedPosts.length === 1 ? "post" : "posts"}
         </p>
-        <h1 className="mt-5 text-4xl font-semibold tracking-tight sm:text-6xl">Writing</h1>
-        <p className="mt-5 mb-12 max-w-2xl text-lg leading-relaxed text-pretty text-fg-muted">
+        <h1 className="display-heading mt-4 text-4xl text-fg sm:text-6xl">Writing</h1>
+        <p className="mt-4 mb-12 max-w-2xl text-base leading-relaxed text-pretty text-fg-muted sm:text-lg">
           Notes from building AI systems — architecture decisions, evaluation, and what actually
           worked.
         </p>

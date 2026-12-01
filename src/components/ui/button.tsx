@@ -4,12 +4,12 @@ import { cn } from "@/lib/utils";
 type Variant = "primary" | "secondary" | "ghost";
 
 const base =
-  "group inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-5 text-sm font-medium transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-out-expo active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60";
+  "group inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out-expo active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-accent text-accent-ink hover:bg-accent-strong hover:shadow-glow",
+  primary: "bg-fg text-bg shadow-sm hover:bg-fg/90",
   secondary:
-    "border border-line-strong bg-surface-2/60 text-fg hover:border-fg-subtle hover:bg-surface-2",
+    "border border-line-strong bg-surface text-fg shadow-xs hover:border-fg-subtle/60 hover:bg-surface-2",
   ghost: "text-fg-muted hover:bg-surface-2 hover:text-fg",
 };
 

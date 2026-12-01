@@ -1,38 +1,35 @@
 import Link from "next/link";
 import { ArrowLeft, Award, Info } from "lucide-react";
 import { ProjectVisual } from "@/components/projects/project-visual";
-import { SceneSlot } from "@/components/three/scene-slot";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import type { Project } from "@/types";
 
 export function ProjectHero({ project }: { project: Project }) {
   return (
-    <header className="relative overflow-hidden pt-28 pb-14 sm:pt-36">
-      <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
-      <Container className="relative">
+    <header className="pt-28 pb-14 sm:pt-36">
+      <Container>
         <Link
           href="/projects"
-          className="group inline-flex items-center gap-2 rounded-md text-sm text-fg-muted transition-colors hover:text-fg"
+          className="group inline-flex items-center gap-2 text-sm text-fg-muted transition-colors hover:text-fg"
         >
           <ArrowLeft className="size-4 transition-transform duration-150 group-hover:-translate-x-0.5" />
           Back to projects
         </Link>
 
-        <div className="mt-10 grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
+        <div className="bento-card mt-6 grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-[1.2fr_0.8fr]">
           <div>
-            <p className="label flex items-center gap-3">
+            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-2/80 px-3 py-1 font-mono text-[0.7rem] font-medium tracking-wider text-fg-muted uppercase">
               <span className="text-accent">{project.number}</span>
-              <span aria-hidden className="h-px w-8 bg-line-strong" />
               {project.category}
             </p>
-            <h1 className="mt-5 text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-5xl">
+            <h1 className="display-heading mt-4 text-3xl leading-[1.08] text-balance text-fg sm:text-5xl">
               {project.title}
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-fg-muted">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-pretty text-fg-muted sm:text-lg">
               {project.summary}
             </p>
-            <ul className="mt-7 flex flex-wrap gap-2" aria-label="Tags">
+            <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Tags">
               {project.tags.map((tag) => (
                 <li key={tag}>
                   <Badge tone="accent">{tag}</Badge>
@@ -40,7 +37,7 @@ export function ProjectHero({ project }: { project: Project }) {
               ))}
             </ul>
             {project.award && (
-              <p className="mt-7 flex max-w-2xl items-center gap-3 rounded-control border border-accent/30 bg-accent-soft px-4 py-3 text-sm font-medium">
+              <p className="mt-6 flex max-w-2xl items-center gap-3 rounded-control border border-accent/25 bg-accent-soft px-4 py-3 text-sm font-medium text-fg">
                 <Award className="size-4 shrink-0 text-accent" aria-hidden />
                 {project.award}
               </p>
@@ -52,24 +49,8 @@ export function ProjectHero({ project }: { project: Project }) {
               </p>
             )}
           </div>
-          {/* 3D pipeline built from the architecture data; the SVG shows until it's ready (and if WebGL is unavailable). */}
-          <div className="relative aspect-[5/3] overflow-hidden rounded-xl border border-line bg-bg/60 shadow-card">
-            <div aria-hidden className="bg-grid absolute inset-0 opacity-60" />
-            <SceneSlot
-              scene="project"
-              project={{
-                visual: project.visual,
-                stages: project.architecture.stages.map((stage) =>
-                  stage.map(({ id, label }) => ({ id, label })),
-                ),
-              }}
-              keepFallbackUntilReady
-              fallback={
-                <ProjectVisual type={project.visual} className="h-full rounded-none border-0" />
-              }
-              className="absolute inset-0"
-            />
-          </div>
+
+          <ProjectVisual type={project.visual} className="aspect-[5/3]" />
         </div>
       </Container>
     </header>

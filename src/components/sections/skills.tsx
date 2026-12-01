@@ -1,91 +1,173 @@
-"use client";
-
-import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { SceneSlot } from "@/components/three/scene-slot";
-import { StaticNetwork } from "@/components/three/static-network";
+import {
+  ArrowUpRight,
+  Brain,
+  Database,
+  Gauge,
+  GitBranch,
+  Search,
+  Server,
+  Sparkles,
+  Workflow,
+  Zap,
+} from "lucide-react";
+import { Reveal } from "@/components/animations/reveal";
+import { SkillFilter } from "@/components/sections/skill-filter";
+import { GithubIcon } from "@/components/ui/brand-icons";
 import { Container } from "@/components/ui/container";
-import { SceneFrame } from "@/components/ui/scene-frame";
 import { Section, SectionHeading } from "@/components/ui/section-heading";
-import { skillCategories, skills } from "@/data/skills";
-import { ease } from "@/lib/motion";
-import type { SkillCategory } from "@/types";
-import { cn } from "@/lib/utils";
+import { expertise, exploring, personal } from "@/data/personal";
 
-type Filter = "All" | SkillCategory;
-const filters: Filter[] = ["All", ...skillCategories];
+const icons = {
+  sparkles: Sparkles,
+  workflow: Workflow,
+  search: Search,
+  zap: Zap,
+  brain: Brain,
+  server: Server,
+};
+
+const engineeringPillars = [
+  {
+    step: "01",
+    title: "Grounded Retrieval & Context",
+    summary:
+      "Designing hybrid search, chunking strategies, and embedding pipelines so models answer from verified domain data instead of guessing.",
+    icon: Database,
+    tags: ["RAG", "Embeddings", "Vector Search"],
+  },
+  {
+    step: "02",
+    title: "Agentic Orchestration",
+    summary:
+      "Building deterministic tool-calling flows, multi-agent routing, and structured outputs using LangGraph, LangChain, and MCP.",
+    icon: GitBranch,
+    tags: ["LangGraph", "Tool Calling", "MCP"],
+  },
+  {
+    step: "03",
+    title: "Production APIs & Evaluation",
+    summary:
+      "Wrapping LLM systems in resilient FastAPI / Django services with guardrails, latency budgets, and repeatable evaluation loops.",
+    icon: Gauge,
+    tags: ["FastAPI", "Docker", "Guardrails"],
+  },
+] as const;
 
 export function Skills() {
-  const [filter, setFilter] = useState<Filter>("All");
-  const visible = filter === "All" ? skills : skills.filter((skill) => skill.category === filter);
-
   return (
     <Section id="skills">
       <Container>
-        <div className="mb-10 grid items-center gap-4 sm:mb-12 lg:grid-cols-[1fr_1.15fr]">
-          <SectionHeading
-            index="06"
-            eyebrow="Skills"
-            title="Technical Stack"
-            description="Tools and techniques I use to take AI systems from prototype to production. Pick a category to light it up in the constellation."
-            className="mb-0 sm:mb-0"
-          />
-          <SceneFrame hint="Hover or tap a technology">
-            <SceneSlot
-              scene="skills"
-              highlight={filter === "All" ? null : filter}
-              fallback={<StaticNetwork className="h-full w-full opacity-60" />}
-              className="relative h-80 sm:h-96"
-            />
-          </SceneFrame>
+        <SectionHeading
+          index="04"
+          eyebrow="Capabilities & Stack"
+          title="Engineering & Technical Stack"
+          description="Core AI domains, production tools, and the principles I use to take intelligent systems from prototype to production."
+        />
+
+        {/* Core Capabilities Bento Grid */}
+        <div id="expertise" className="scroll-mt-24">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {expertise.map((area, i) => {
+              const Icon = icons[area.icon];
+              return (
+                <Reveal as="li" key={area.title} delay={0.03 * (i % 3)}>
+                  <article className="bento-card flex h-full flex-col p-6">
+                    <div className="flex items-center justify-between">
+                      <span className="grid size-10 place-items-center rounded-xl border border-line bg-surface-2 text-accent">
+                        <Icon className="size-4" aria-hidden />
+                      </span>
+                      <span className="font-mono text-xs text-fg-subtle">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <h3 className="mt-5 text-base font-semibold tracking-tight text-fg">
+                      {area.title}
+                    </h3>
+                    <ul className="mt-3 flex flex-wrap gap-1.5">
+                      {area.items.map((item) => (
+                        <li
+                          key={item}
+                          className="rounded-full border border-line bg-surface-2/60 px-2.5 py-0.5 text-xs text-fg-muted"
+                        >
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </Reveal>
+              );
+            })}
+          </ul>
         </div>
 
-        <div
-          role="group"
-          aria-label="Filter skills by category"
-          className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:px-0"
-        >
-          {filters.map((item) => (
-            <button
-              key={item}
-              type="button"
-              aria-pressed={filter === item}
-              onClick={() => setFilter(item)}
-              className={cn(
-                "min-h-10 shrink-0 rounded-full border px-4 font-mono text-xs tracking-wide transition-colors duration-150",
-                filter === item
-                  ? "border-accent/40 bg-accent-soft text-accent"
-                  : "border-line text-fg-muted hover:border-line-strong hover:text-fg",
-              )}
+        {/* Interactive Technical Stack Card */}
+        <div className="mt-6">
+          <SkillFilter />
+        </div>
+
+        {/* How I Engineer AI Systems */}
+        <div id="approach" className="mt-12 scroll-mt-24">
+          <div className="mb-4 flex items-center justify-between gap-4">
+            <p className="label">How I Engineer AI Systems</p>
+            <a
+              href={personal.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-fg-muted transition-colors hover:text-fg"
             >
-              {item}
-            </button>
-          ))}
+              <GithubIcon className="size-4" aria-hidden />
+              Explore on GitHub
+              <ArrowUpRight className="size-3.5" aria-hidden />
+            </a>
+          </div>
+
+          <ul className="grid gap-4 md:grid-cols-3">
+            {engineeringPillars.map((pillar, i) => {
+              const Icon = pillar.icon;
+              return (
+                <Reveal as="li" key={pillar.title} delay={0.04 * i}>
+                  <article className="bento-card flex h-full flex-col p-6">
+                    <div className="flex items-center justify-between">
+                      <span className="grid size-10 place-items-center rounded-xl border border-line bg-surface-2 text-accent">
+                        <Icon className="size-4" aria-hidden />
+                      </span>
+                      <span className="font-mono text-xs text-fg-subtle">{pillar.step}</span>
+                    </div>
+                    <h3 className="mt-5 text-base font-semibold tracking-tight text-fg">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-fg-muted">{pillar.summary}</p>
+                    <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">
+                      {pillar.tags.map((tag) => (
+                        <li
+                          key={tag}
+                          className="rounded-full border border-line bg-surface-2/60 px-2.5 py-0.5 font-mono text-[0.7rem] text-fg-muted"
+                        >
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </Reveal>
+              );
+            })}
+          </ul>
         </div>
 
-        <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {visible.map((skill) => (
-              <motion.li
-                key={skill.name}
-                layout
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.3, ease }}
-                className="group flex items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-3.5 transition-colors duration-150 hover:border-line-strong"
+        {/* Currently Exploring Pill Bar */}
+        <div className="bento-card mt-6 flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="label shrink-0">Currently Exploring</p>
+          <ul className="flex flex-wrap gap-1.5">
+            {exploring.map((topic) => (
+              <li
+                key={topic}
+                className="rounded-full border border-line bg-surface-2/70 px-3 py-1 text-xs font-medium text-fg-muted"
               >
-                <span className="text-sm font-medium">{skill.name}</span>
-                <span className="hidden font-mono text-[0.68rem] text-fg-subtle sm:inline">
-                  {skill.category}
-                </span>
-              </motion.li>
+                {topic}
+              </li>
             ))}
-          </AnimatePresence>
-        </ul>
-        <p className="sr-only" aria-live="polite">
-          Showing {visible.length} skills{filter !== "All" && ` in ${filter}`}.
-        </p>
+          </ul>
+        </div>
       </Container>
     </Section>
   );

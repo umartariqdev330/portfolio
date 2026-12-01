@@ -27,18 +27,20 @@ export function Navbar() {
   }, []);
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-500",
-        scrolled ? "border-line bg-bg/75 backdrop-blur-xl" : "border-transparent",
-      )}
-    >
-      <ScrollProgress />
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-3 sm:px-6 lg:px-8">
+      <div
+        className={cn(
+          "relative mx-auto flex h-14 max-w-6xl items-center justify-between overflow-hidden rounded-full border px-4 transition-[background-color,border-color,box-shadow] duration-300 sm:px-5",
+          scrolled
+            ? "border-line-strong bg-surface/85 shadow-card backdrop-blur-xl"
+            : "border-line bg-surface/75 backdrop-blur-lg",
+        )}
+      >
+        <ScrollProgress />
         <Logo />
 
         <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-1 rounded-full bg-surface-2/70 p-1">
             {navItems.map((item) => {
               const isActive = isHome
                 ? active === item.section
@@ -49,14 +51,14 @@ export function Navbar() {
                     href={item.href}
                     aria-current={isActive ? "true" : undefined}
                     className={cn(
-                      "relative block rounded-lg px-3 py-2 text-sm transition-colors duration-150",
+                      "relative block rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-150",
                       isActive ? "text-fg" : "text-fg-muted hover:text-fg",
                     )}
                   >
                     {isActive && (
                       <motion.span
-                        layoutId="nav-active"
-                        className="absolute inset-0 -z-10 rounded-lg border border-line bg-surface-2"
+                        layoutId="nav-pill"
+                        className="absolute inset-0 -z-10 rounded-full border border-line bg-surface shadow-xs"
                         transition={{ duration: duration.medium, ease }}
                       />
                     )}
@@ -68,16 +70,16 @@ export function Navbar() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
-          <CommandButton className="hidden sm:flex" />
+        <div className="flex items-center gap-1.5">
           <Link
             href="/resume"
-            className="hidden h-11 items-center rounded-control border border-line px-3.5 text-sm text-fg-muted transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-fg xl:flex"
+            className="hidden h-9 items-center rounded-full border border-line bg-surface-2/60 px-3.5 text-sm font-medium text-fg-muted transition-colors hover:border-line-strong hover:text-fg sm:flex"
             title={`Resume — ${personal.name}`}
           >
             Resume
           </Link>
-          <ThemeToggle />
+          <CommandButton className="hidden h-9 rounded-full sm:flex" />
+          <ThemeToggle className="rounded-full" />
           <MobileMenu />
         </div>
       </div>
@@ -87,19 +89,19 @@ export function Navbar() {
 
 function ScrollProgress() {
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
+  const scaleX = useSpring(scrollYProgress, { stiffness: 220, damping: 42, restDelta: 0.001 });
   return (
     <motion.div
       aria-hidden
       style={{ scaleX }}
-      className="absolute inset-x-0 top-0 h-px origin-left bg-gradient-to-r from-accent to-signal"
+      className="absolute inset-x-0 bottom-0 h-[1.5px] origin-left bg-accent/70"
     />
   );
 }
 
 /** Tracks which homepage section is currently in the middle of the viewport. */
 function useActiveSection(enabled: boolean) {
-  const [active, setActive] = useState("hero");
+  const [active, setActive] = useState("");
 
   useEffect(() => {
     if (!enabled) return;
@@ -113,7 +115,7 @@ function useActiveSection(enabled: boolean) {
           if (entry.isIntersecting) setActive(entry.target.id);
         }
       },
-      { rootMargin: "-45% 0px -50% 0px" },
+      { rootMargin: "-40% 0px -50% 0px" },
     );
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();

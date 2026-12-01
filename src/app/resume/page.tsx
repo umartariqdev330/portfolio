@@ -15,16 +15,16 @@ export default function ResumePage() {
   const available = hasResume();
 
   return (
-    <Container className="pt-32 pb-24 sm:pt-40">
+    <Container className="pt-28 pb-24 sm:pt-36">
       <p className="label">Resume</p>
-      <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">{personal.name}</h1>
-      <p className="mt-3 text-lg text-fg-muted">
-        {personal.role} — {personal.currentRole.company}
+      <h1 className="display-heading mt-4 text-4xl text-fg sm:text-5xl">{personal.name}</h1>
+      <p className="mt-3 text-base text-fg-muted sm:text-lg">
+        {personal.role} · {personal.currentRole.company}
       </p>
 
       {available ? (
         <>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href={personal.resumePath} download>
               <Download className="size-4" /> Download PDF
             </ButtonLink>
@@ -41,7 +41,7 @@ export default function ResumePage() {
             data={personal.resumePath}
             type="application/pdf"
             aria-label={`${personal.name} resume`}
-            className="mt-10 hidden h-[80vh] w-full rounded-card border border-line md:block"
+            className="mt-10 hidden h-[80vh] w-full rounded-card border border-line bg-surface md:block"
           >
             <p className="p-6 text-fg-muted">
               Your browser can&apos;t display the PDF inline — use the download button above.
@@ -50,13 +50,13 @@ export default function ResumePage() {
         </>
       ) : (
         <div className="card mt-10 max-w-xl p-6 sm:p-8">
-          <FileText className="size-6 text-accent" aria-hidden />
+          <FileText className="size-5 text-accent" aria-hidden />
           <p className="mt-4 text-lg font-medium">The PDF resume is being updated.</p>
-          <p className="mt-2 text-fg-muted">
+          <p className="mt-2 text-sm leading-relaxed text-fg-muted">
             In the meantime, my full experience is on LinkedIn, or I can send the latest version by
             email.
           </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-6 flex flex-wrap gap-3">
             <ButtonLink href={`mailto:${personal.email}?subject=Resume%20request`}>
               <Mail className="size-4" /> Request by email
             </ButtonLink>
