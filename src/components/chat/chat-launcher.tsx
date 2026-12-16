@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle } from "lucide-react";
 import { OPEN_CHAT_EVENT } from "@/lib/events";
@@ -10,7 +11,12 @@ import { cn } from "@/lib/utils";
 const loadPanel = () => import("@/components/chat/chat-panel").then((m) => m.ChatPanel);
 const ChatPanel = dynamic(loadPanel, { ssr: false });
 
-export function ChatLauncher() {
+export function FloatingChatLauncher() {
+  const pathname = usePathname();
+  return pathname === "/" || pathname === "/overview" ? null : <ChatLauncher />;
+}
+
+export function ChatLauncher({ compact = false }: { compact?: boolean }) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -38,13 +44,16 @@ export function ChatLauncher() {
         aria-expanded={open}
         aria-controls="chat-panel"
         aria-label={open ? "Close assistant" : "Ask the AI assistant about Umar"}
+        title={open ? "Close assistant" : "Ask about Umar"}
         className={cn(
-          "fixed right-4 bottom-4 z-30 flex min-h-12 items-center gap-2 rounded-full border border-accent/30 bg-accent px-4 text-sm font-medium text-accent-ink shadow-glow transition-transform duration-150 hover:-translate-y-0.5 active:scale-95 sm:right-6 sm:bottom-6",
-          open && "max-sm:hidden",
+          compact
+            ? "grid size-11 shrink-0 place-items-center rounded-md border border-line bg-surface hover:bg-surface-2"
+            : "shadow-glow fixed right-4 bottom-4 z-30 flex min-h-12 items-center gap-2 rounded-full border border-accent/30 bg-accent px-4 text-sm font-medium text-accent-ink transition-transform duration-150 hover:-translate-y-0.5 active:scale-95 sm:right-6 sm:bottom-6",
+          !compact && open && "max-sm:hidden",
         )}
       >
         <MessageCircle className="size-5" aria-hidden />
-        <span className="hidden sm:inline">{open ? "Close" : "Ask about Umar"}</span>
+        {!compact && <span className="hidden sm:inline">{open ? "Close" : "Ask about Umar"}</span>}
       </button>
     </>
   );

@@ -1,0 +1,221 @@
+.guidebook {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.15rem clamp(1.15rem, 4vw, 2rem) 1.75rem;
+}
+
+.introduction {
+  margin: 0 0 .6rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.intentions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+}
+
+.intentions button {
+  padding: .65rem .75rem;
+  min-height: 4.25rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  text-align: left;
+  background: var(--color-surface);
+}
+
+.intentions button:is(:hover, [aria-pressed="true"]) {
+  border-color: #52705b;
+  box-shadow: inset 3px 0 #52705b;
+  background: #eaf0e0;
+}
+
+.intentions small,
+.directory small,
+.passport small {
+  display: block;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-top: .16rem;
+}
+
+.sectionHeader,
+.directory li,
+.passportHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .45rem .8rem;
+}
+
+.sectionHeader h3,
+.passport h3,
+.connection h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 720;
+  letter-spacing: -.03em;
+}
+
+.directory,
+.passport,
+.entries {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.directory li,
+.passport li {
+  border-bottom: 1px solid var(--line);
+  padding: .6rem 0;
+}
+
+.directory li > div:first-child {
+  flex: 1 1 16rem;
+}
+
+.actions,
+.entries,
+.topicLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 2.35rem;
+  padding: .3rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: var(--color-surface);
+  font-size: .79rem;
+  font-weight: 680;
+  text-align: left;
+  width: fit-content;
+}
+
+.action:hover,
+.topicLinks button:hover {
+  background: var(--color-surface-2);
+}
+
+.topicPicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  font-weight: 650;
+}
+
+.topicPicker select {
+  min-height: 2.75rem;
+  max-width: 100%;
+  border: 1px solid #acba9f;
+  padding: .35rem 1rem .35rem .65rem;
+  border-radius: .5rem;
+  background: var(--color-surface);
+}
+
+.topicHub {
+  display: grid;
+  gap: .4rem;
+  justify-items: center;
+  margin-block: -.15rem -.95rem;
+  color: #7a603b;
+}
+
+.topicHub span {
+  padding: .55rem 1rem;
+  border: 1px solid #a0b39f;
+  border-radius: .55rem;
+  background: var(--hud);
+  color: var(--paper);
+  font-weight: 670;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.matchCount {
+  margin: -.1rem 0 -.5rem;
+  font-size: .82rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.connections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .7rem;
+  align-items: start;
+}
+
+.connection {
+  display: grid;
+  gap: .5rem;
+  padding: .8rem;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-top: 3px solid #b59a69;
+  border-radius: .4rem;
+  background: #f4f0df;
+}
+
+.record {
+  padding: .6rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: var(--color-surface);
+  overflow-wrap: anywhere;
+}
+
+.record summary {
+  cursor: pointer;
+  font-size: .86rem;
+  font-weight: 700;
+}
+
+.record p {
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.5;
+  margin: .45rem 0;
+}
+
+.topicLinks:not(:empty) {
+  margin: .45rem 0;
+}
+
+.topicLinks button {
+  min-height: 2.15rem;
+  padding: .22rem .45rem;
+  border: 1px solid #cdd5be;
+  border-radius: .33rem;
+  font-size: .76rem;
+}
+
+.passportHeading > div {
+  flex: 1 1 10rem;
+}
+
+.passportHeading > svg {
+  color: #43634f;
+}
+
+.passport .entries li {
+  padding: .3rem 0 0;
+  border: 0;
+}
+
+@media (pointer: coarse) {
+  .action,
+  .topicLinks button {
+    min-height: 2.75rem;
+  }
+}

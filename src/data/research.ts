@@ -1,5 +1,12 @@
 import type { Research } from "@/types";
 
+export const universityPolicyEvaluation = {
+  comparator: "Dense-only retrieval",
+  method: "Agentic hybrid RAG",
+  averageGain: 0.17,
+  metrics: "RAGAS",
+} as const;
+
 // Add `href` only when a real publication URL exists.
 export const research: Research[] = [
   {
@@ -7,7 +14,7 @@ export const research: Research[] = [
       "An Agentic Hybrid RAG Framework for Intelligent University Policy Navigation: A Multi-LLM Comparative Study with RAGAS Evaluation",
     area: "Agentic AI · RAG",
     description:
-      "Proposes an agentic, hybrid retrieval-augmented generation framework for navigating university policy documents across multiple LLMs. Outperformed dense-only retrieval by 0.17 points on average across RAGAS metrics.",
+      `Proposes an agentic, hybrid retrieval-augmented generation framework for navigating university policy documents across multiple LLMs. Outperformed ${universityPolicyEvaluation.comparator.toLowerCase()} by ${universityPolicyEvaluation.averageGain} points on average across ${universityPolicyEvaluation.metrics} metrics.`,
     topics: ["Agentic RAG", "Hybrid Retrieval", "Multi-LLM", "RAGAS"],
     status: "IEEE IBCAST 2026",
   },

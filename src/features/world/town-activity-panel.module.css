@@ -1,0 +1,106 @@
+.panel {
+  display: grid;
+  gap: 18px;
+  color: var(--color-fg, #31463d);
+  font-size: 14px;
+}
+
+.panel p { margin: 0; line-height: 1.6; }
+
+.fieldDrawing {
+  --surface: #a3624c;
+  --marking: #f6e2be;
+  height: 118px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #6c533b;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.fieldDrawing[data-sport="football"] { --surface: #496b58; --marking: #eff0da; }
+.fieldDrawing::before {
+  position: absolute;
+  inset: 15px 12% -5px;
+  border: 1px solid var(--marking);
+  border-radius: 51% 51% 0 0;
+  content: "";
+  opacity: .62;
+}
+
+.goal {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  width: 56px;
+  height: 18px;
+  transform: translateX(-50%);
+  border: 2px solid var(--marking);
+  border-radius: 2px;
+}
+
+.fieldDrawing[data-sport="basketball"] .goal { width: 26px; height: 17px; border-radius: 50%; }
+.mark { position: absolute; inset: auto 12% 22px; border-top: 1px dashed var(--marking); opacity: .57; }
+
+.aim {
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  position: absolute;
+  bottom: 22px;
+  left: calc(50% - 9px);
+  width: 18px;
+  height: 56px;
+  transform-origin: center bottom;
+  color: var(--marking);
+}
+
+.aim::after { position: absolute; inset: 8px 8px 0; border-left: 1px dashed currentColor; content: ""; }
+
+.ball {
+  position: absolute;
+  bottom: 15px;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  border: 1px solid #593d2a;
+  border-radius: 50%;
+  background: #f6af72;
+}
+.fieldDrawing[data-sport="football"] .ball { border-color: #35473d; background: #ece7d1; }
+
+.sliders { display: grid; gap: 3px; }
+.sliders label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-weight: 650; }
+.sliders input { min-height: 34px; min-width: 0; margin: 0 0 5px; accent-color: #385949; }
+.sliders output { color: #54645a; font-size: 12px; font-weight: 550; }
+
+.menu { display: grid; gap: 7px; min-width: 0; }
+.menu legend { margin-bottom: 7px; font-weight: 700; }
+.drink {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  border: 1px solid #cfcaad;
+  border-radius: 7px;
+  padding: 9px 10px;
+  cursor: pointer;
+}
+.drink:has(input:checked) { border-color: #718f75; background: #e8edde; }
+.drink input { width: 17px; height: 17px; margin-top: 2px; accent-color: #3c5946; }
+.drink small { display: block; margin-top: 2px; color: #535f51; font-size: 12px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 8px 12px;
+  border: 1px solid #a5af96;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.actions button:is(:hover, :focus-visible) { background: #e8edde; }
+.actions .primary { border-color: #355648; background: #355648; color: #f5ead0; }
+.actions .primary:is(:hover, :focus-visible) { background: #4a6b57; }

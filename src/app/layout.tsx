@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
-import { ChatLauncher } from "@/components/chat/chat-launcher";
+import { FloatingChatLauncher } from "@/components/chat/chat-launcher";
 import { CommandPalette } from "@/components/command/command-palette";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
@@ -12,8 +12,17 @@ import { personal } from "@/data/personal";
 import { siteUrl } from "@/lib/utils";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const geistSans = localFont({
+  src: "./fonts/Geist-Variable.woff2",
+  variable: "--font-geist-sans",
+  weight: "100 900",
+});
+const geistMono = localFont({
+  src: "./fonts/GeistMono-Variable.woff2",
+  variable: "--font-geist-mono",
+  weight: "100 900",
+  preload: false,
+});
 
 const title = `${personal.name} | ${personal.role}`;
 
@@ -64,6 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // Light by default. suppressHydrationWarning: themeScript may switch data-theme before React hydrates.
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       data-theme="light"
       data-theme-pref="light"
       className={`${geistSans.variable} ${geistMono.variable}`}
@@ -84,12 +94,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main">{children}</main>
           <Footer />
           {/* The assistant only appears once a Gemini key is configured. */}
-          {process.env.GEMINI_API_KEY && <ChatLauncher />}
+          {process.env.GEMINI_API_KEY && <FloatingChatLauncher />}
           <CommandPalette chatEnabled={Boolean(process.env.GEMINI_API_KEY)} />
         </Providers>
         <JsonLd />
-        {/* Anonymous page analytics; inert unless deployed on Vercel with Analytics enabled. */}
-        <Analytics />
+        {process.env.VERCEL === "1" && <Analytics />}
       </body>
     </html>
   );

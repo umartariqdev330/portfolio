@@ -1,4 +1,4 @@
-import { featuredRepos, githubUsername } from "@/data/github";
+import { excludedRepos, githubUsername } from "@/data/github";
 
 export type Repo = {
   name: string;
@@ -10,11 +10,30 @@ export type Repo = {
   url: string;
 };
 
-/**
- * The featured repositories with live stats from the GitHub API (server-side).
- * Cached for a day; returns `null` on any failure so the page never depends on GitHub.
- */
-export async function getFeaturedRepos(): Promise<Repo[] | null> {
+type GithubApiRepo = {
+  name: string;
+  description: string | null;
+  language: string | null;
+  stargazers_count: number;
+  forks_count: number;
+  pushed_at: string;
+  html_url: string;
+  fork: boolean;
+};
+
+function toRepo(repo: GithubApiRepo): Repo {
+  return {
+    name: repo.name,
+    description: repo.description,
+    language: repo.language,
+    stars: repo.stargazers_count,
+    forks: repo.forks_count,
+    updated: repo.pushed_at,
+    url: repo.html_url,
+  };
+}
+
+async function fetchUserRepos(): Promise<GithubApiRepo[] | null> {
   try {
     const response = await fetch(
       `https://api.github.com/users/${githubUsername}/repos?per_page=100&sort=updated`,
@@ -27,29 +46,28 @@ export async function getFeaturedRepos(): Promise<Repo[] | null> {
       },
     );
     if (!response.ok) return null;
-    const all: {
-      name: string;
-      description: string | null;
-      language: string | null;
-      stargazers_count: number;
-      forks_count: number;
-      pushed_at: string;
-      html_url: string;
-    }[] = await response.json();
-
-    return featuredRepos
-      .map((name) => all.find((repo) => repo.name === name))
-      .filter((repo) => repo !== undefined)
-      .map((repo) => ({
-        name: repo.name,
-        description: repo.description,
-        language: repo.language,
-        stars: repo.stargazers_count,
-        forks: repo.forks_count,
-        updated: repo.pushed_at,
-        url: repo.html_url,
-      }));
+    return response.json();
   } catch {
     return null;
   }
+}
+
+/**
+ * Public repositories for the portfolio. Cached for a day; returns `null` on failure.
+ */
+export async function getPublicRepos(): Promise<Repo[] | null> {
+  const all = await fetchUserRepos();
+  if (!all) return null;
+
+  const excluded = new Set(excludedRepos);
+
+  return all
+    .filter((repo) => !repo.fork && !excluded.has(repo.name))
+    .sort((a, b) => new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime())
+    .map(toRepo);
+}
+
+/** @deprecated Use {@link getPublicRepos}. Kept for older imports. */
+export async function getFeaturedRepos(): Promise<Repo[] | null> {
+  return getPublicRepos();
 }

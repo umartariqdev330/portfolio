@@ -17,15 +17,18 @@ import { about, personal } from "@/data/personal";
 import { research } from "@/data/research";
 import { hasResume } from "@/lib/resume";
 
-export function Hero() {
+export function Hero({ compact = false }: { compact?: boolean }) {
   const resumeReady = hasResume();
 
   return (
-    <section id="hero" className="pt-24 pb-10 sm:pt-28 sm:pb-14">
+    <section
+      id="hero"
+      className={compact ? "pt-4 pb-10 sm:pt-6 sm:pb-14" : "pt-24 pb-10 sm:pt-28 sm:pb-14"}
+    >
       <Container>
         {/* Top Bento Row: Identity (8 cols) + Portrait (4 cols) */}
         <div className="grid gap-4 lg:grid-cols-12">
-          <div className="bento-card animate-rise flex flex-col justify-between p-6 sm:p-9 lg:col-span-8">
+          <div className="bento-card flex animate-rise flex-col justify-between p-6 sm:p-9 lg:col-span-8">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-2/80 px-3 py-1 text-xs font-medium text-fg">
@@ -45,7 +48,7 @@ export function Hero() {
                 {personal.name}
               </h1>
 
-              <p className="mt-4 max-w-2xl text-lg font-medium leading-snug text-fg/85 sm:text-xl">
+              <p className="mt-4 max-w-2xl text-lg leading-snug font-medium text-fg/85 sm:text-xl">
                 {personal.headline}
               </p>
 
@@ -55,11 +58,25 @@ export function Hero() {
               >
                 {about[1]}
               </p>
+              {compact && (
+                <details className="mt-3 max-w-2xl text-sm leading-relaxed text-fg-muted">
+                  <summary className="flex min-h-11 w-fit cursor-pointer items-center font-semibold text-accent underline-offset-4 hover:underline">
+                    More about Umar
+                  </summary>
+                  {about
+                    .filter((_, index) => index !== 1)
+                    .map((paragraph) => (
+                      <p key={paragraph} className="mb-3">
+                        {paragraph}
+                      </p>
+                    ))}
+                </details>
+              )}
             </div>
 
             <div className="mt-8 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap items-center gap-2.5">
-                <ButtonLink href="/#work">
+                <ButtonLink href="/portfolio#work">
                   Explore Work
                   <ArrowRight className="size-4 transition-transform duration-150 group-hover:translate-x-0.5" />
                 </ButtonLink>
@@ -81,7 +98,7 @@ export function Hero() {
           </div>
 
           <figure
-            className="bento-card animate-rise group relative min-h-[360px] overflow-hidden sm:min-h-[420px] lg:col-span-4 lg:min-h-0"
+            className="bento-card group relative min-h-[360px] animate-rise overflow-hidden sm:min-h-[420px] lg:col-span-4 lg:min-h-0"
             style={{ animationDelay: "60ms" }}
           >
             <Image
@@ -108,8 +125,8 @@ export function Hero() {
         {/* Bottom Bento Row: 3 High-Signal Context Cards */}
         <div className="mt-4 grid gap-4 md:grid-cols-3">
           <Link
-            href="/#experience"
-            className="bento-card-interactive animate-rise group flex flex-col justify-between p-6"
+            href="/portfolio#experience"
+            className="bento-card-interactive group flex animate-rise flex-col justify-between p-6"
             style={{ animationDelay: "100ms" }}
           >
             <div className="flex items-center justify-between">
@@ -134,7 +151,7 @@ export function Hero() {
           </Link>
 
           <div
-            className="bento-card animate-rise flex flex-col justify-between p-6"
+            className="bento-card flex animate-rise flex-col justify-between p-6"
             style={{ animationDelay: "140ms" }}
           >
             <div className="flex items-center justify-between">
@@ -159,8 +176,8 @@ export function Hero() {
           </div>
 
           <Link
-            href="/#research"
-            className="bento-card-interactive animate-rise group flex flex-col justify-between p-6"
+            href="/portfolio#research"
+            className="bento-card-interactive group flex animate-rise flex-col justify-between p-6"
             style={{ animationDelay: "180ms" }}
           >
             <div className="flex items-center justify-between">

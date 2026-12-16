@@ -1,19 +1,18 @@
-import { Contact } from "@/components/sections/contact";
-import { Experience } from "@/components/sections/experience";
-import { Hero } from "@/components/sections/hero";
-import { Projects } from "@/components/sections/projects";
-import { Research } from "@/components/sections/research";
-import { Skills } from "@/components/sections/skills";
+import { ChatLauncher } from "@/components/chat/chat-launcher";
+import { getExplorationContent } from "@/features/world/exploration-content";
+import { Exploration } from "@/features/world/exploration";
+import { buildKnowledge } from "@/features/world/exploration-knowledge";
+import { hasResume } from "@/lib/resume";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { stations, panels, repositories, projectConnections } = await getExplorationContent();
   return (
-    <>
-      <Hero />
-      <Projects />
-      <Experience />
-      <Research />
-      <Skills />
-      <Contact />
-    </>
+    <Exploration
+      stations={stations}
+      panels={panels}
+      knowledge={buildKnowledge(repositories, projectConnections)}
+      resume={hasResume()}
+      assistant={process.env.GEMINI_API_KEY ? <ChatLauncher compact /> : null}
+    />
   );
 }

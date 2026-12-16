@@ -56,3 +56,12 @@ export const experience: Experience[] = [
     tags: ["React", "Node.js", "SQL"],
   },
 ];
+
+export function getChronologicalExperience() {
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const order = (date: string) => {
+    const [month, year] = date.split(" ");
+    return Number(year) * 12 + months.indexOf(month);
+  };
+  return [...experience].sort((a, b) => order(a.start) - order(b.start));
+}

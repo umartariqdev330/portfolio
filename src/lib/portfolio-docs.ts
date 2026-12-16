@@ -4,7 +4,6 @@ import { education } from "@/data/education";
 import { experience } from "@/data/experience";
 import { about, expertise, exploring, personal } from "@/data/personal";
 import { publishedPosts } from "@/data/posts";
-import { projects } from "@/data/projects";
 import { research } from "@/data/research";
 import { skillCategories, skills } from "@/data/skills";
 
@@ -42,24 +41,11 @@ export function portfolioDocs(): PortfolioDoc[] {
       title: `${job.role} — ${job.company}`,
       text: `${job.role} at ${job.company} (${job.location}), ${job.start} – ${job.end}${job.current ? ", current role" : ""}. ${job.highlights.join(" ")}${job.tags.length ? ` Technologies: ${job.tags.join(", ")}.` : ""}`,
     })),
-    ...projects.map((project) => ({
-      id: `project-${project.slug}`,
-      title: `Project: ${project.title}`,
-      text: [
-        `${project.title} (${project.category}), case study at /projects/${project.slug}.`,
-        project.summary,
-        project.award && `Award: ${project.award}.`,
-        project.note && `Scope: ${project.note}`,
-        `Problem: ${project.problem}`,
-        `Solution: ${project.solution}`,
-        `Features: ${project.features.join("; ")}.`,
-        `His contribution: ${project.contribution.join(" ")}`,
-        `Technologies: ${project.technologies.join(", ")}.`,
-        ...(project.results ?? []).map((result) => `Result: ${result.value} ${result.label}.`),
-      ]
-        .filter(Boolean)
-        .join(" "),
-    })),
+    {
+      id: "projects-github",
+      title: "Projects on GitHub",
+      text: `Selected work and open-source repositories are listed at /projects and in the Selected Work section on the home page, pulled live from ${personal.github}.`,
+    },
     ...research.map((paper, i) => ({
       id: `research-${i}`,
       title: `Research: ${paper.title}`,

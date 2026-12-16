@@ -15,12 +15,19 @@ import { cn } from "@/lib/utils";
 
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
+const contactPurposes = [
+  { subject: "Employment opportunity", hint: "Share the role, team, and hiring timeline." },
+  { subject: "Freelance project", hint: "Describe what you need to build and any timing constraints." },
+  { subject: "Research collaboration", hint: "Share the research question and the kind of collaboration you have in mind." },
+  { subject: "General inquiry", hint: "Tell me what you would like to discuss." },
+];
+
 /**
  * With a configured backend (`enabled`), messages are POSTed to /api/contact.
  * Without one, submitting opens the visitor's email client with the message
  * pre-filled — and the UI says exactly that.
  */
-export function ContactForm({ enabled }: { enabled: boolean }) {
+export function ContactForm({ enabled, showPurposes = false }: { enabled: boolean; showPurposes?: boolean }) {
   const [values, setValues] = useState<ContactInput>({
     name: "",
     email: "",
@@ -29,6 +36,8 @@ export function ContactForm({ enabled }: { enabled: boolean }) {
   });
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>("idle");
+  const [purpose, setPurpose] = useState("");
+  const purposeHint = contactPurposes.find(({ subject }) => subject === purpose)?.hint;
 
   function update(field: keyof ContactInput, value: string) {
     setValues((v) => ({ ...v, [field]: value }));
@@ -68,6 +77,7 @@ export function ContactForm({ enabled }: { enabled: boolean }) {
       if (!response.ok) throw new Error();
       setStatus("sent");
       setValues({ name: "", email: "", subject: "", message: "" });
+      setPurpose("");
     } catch {
       setStatus("error");
     }
@@ -75,7 +85,29 @@ export function ContactForm({ enabled }: { enabled: boolean }) {
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
-      <div className="grid gap-5 sm:grid-cols-2">
+      {showPurposes && (
+        <div className="space-y-2">
+          <label htmlFor="contact-purpose" className="block text-sm font-medium">
+            Contact purpose <span className="font-normal text-fg-subtle">(optional)</span>
+          </label>
+          <select
+            id="contact-purpose"
+            value={purpose}
+            aria-describedby={purposeHint ? "contact-purpose-hint" : undefined}
+            className={inputClass(false)}
+            onChange={(event) => {
+              const nextPurpose = event.target.value;
+              if (!values.subject.trim() || values.subject === purpose) update("subject", nextPurpose);
+              setPurpose(nextPurpose);
+            }}
+          >
+            <option value="">Choose a purpose</option>
+            {contactPurposes.map(({ subject }) => <option key={subject}>{subject}</option>)}
+          </select>
+          {purposeHint && <p id="contact-purpose-hint" className="text-sm text-fg-subtle">{purposeHint}</p>}
+        </div>
+      )}
+      <div className="grid gap-5 sm:grid-cols-2" data-contact-identity>
         <Field id="name" label="Name" error={errors.name}>
           <input
             id="contact-name"

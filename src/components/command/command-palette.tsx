@@ -79,12 +79,14 @@ export function CommandPalette({ chatEnabled }: { chatEnabled: boolean }) {
 
   const commands = useMemo<Command[]>(() => {
     const goToSection = (id: string) => {
-      if (pathname === "/") {
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-        history.replaceState(null, "", `#${id}`);
-      } else {
-        router.push(`/#${id}`);
+      if (pathname === "/" || pathname === "/overview") {
+        const oldURL = window.location.href;
+        window.history.pushState(null, "", `#${id}`);
+        // The world reads the current fragment without reloading its renderer.
+        window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL, newURL: window.location.href }));
+        return;
       }
+      router.push(`${pathname === "/portfolio" ? "/portfolio" : "/"}#${id}`);
     };
     const external = (href: string) => window.open(href, "_blank", "noopener,noreferrer");
 
@@ -100,7 +102,7 @@ export function CommandPalette({ chatEnabled }: { chatEnabled: boolean }) {
         id: "all-projects",
         group: "Projects",
         label: "All projects",
-        keywords: "case studies portfolio work",
+        keywords: "github repositories portfolio work",
         icon: FolderGit2,
         run: () => router.push("/projects"),
       },

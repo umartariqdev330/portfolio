@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isHome = pathname === "/portfolio";
   const [scrolled, setScrolled] = useState(false);
   const active = useActiveSection(isHome);
 
