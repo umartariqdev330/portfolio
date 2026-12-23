@@ -42,6 +42,7 @@ import { createTownSky, type TownAtmosphere, type TownClockMode, type TownWeathe
 import { createTownLife } from "./town-life";
 import { createTownActivities } from "./town-activities";
 import { createTownBicycle } from "./town-bicycle";
+import { createTownSignature } from "./town-signature";
 import { ridgeTelescope, townStops, type ActivityId, type ActivityInput } from "./town-stops";
 import type {
   CampusFilm,
@@ -57,6 +58,7 @@ import type {
 import type { createInterior } from "./exploration-interiors";
 import type { GraphicsQuality } from "./campus-scene";
 import { setSunShadow } from "./sun-shadow";
+import { createCampusRenderer } from "./exploration-render";
 
 type Interior = ReturnType<typeof createInterior>;
 type Events = {
@@ -74,6 +76,7 @@ type Events = {
   transport(mode: WorldTransport): void;
   activity(id: ActivityId): void;
   feedback(text: string, duration: number): void;
+  insight(index: number): void;
 };
 
 export type ExplorationScene = {
@@ -99,6 +102,7 @@ export type ExplorationScene = {
   photo(active: boolean): void;
   capture(): Promise<Blob | null>;
   quality(quality: GraphicsQuality): void;
+  insights(collected: readonly number[]): void;
   destroy(): void;
 };
 
@@ -149,6 +153,7 @@ export function mountExploration(
   const scene = new Scene();
   const camera = new PerspectiveCamera(51, 1, 0.06, 430);
   const mapCamera = new OrthographicCamera(-105, 105, 105, -105, 1, 480);
+  const post = createCampusRenderer(renderer, scene, camera);
   const outdoor = createExplorationOutdoors();
   const avatar = createAvatar();
   const audio = createCampusAudio();
@@ -158,7 +163,8 @@ export function mountExploration(
   const outdoorCameraColliders = [...outdoor.colliders, ...outdoor.cameraColliders];
   const life = createTownLife(outdoor.groundHeight, shuttleRoute, outdoor.colliders);
   const bicycle = createTownBicycle();
-  outdoor.group.add(activities.group, life.group, bicycle.group);
+  const signature = createTownSignature(outdoor.groundHeight, []);
+  outdoor.group.add(activities.group, life.group, bicycle.group, signature.group);
   const routeMarker = new Mesh(
     new RingGeometry(0.31, 0.39, 32),
     new MeshBasicMaterial({
@@ -325,6 +331,7 @@ export function mountExploration(
     mapCamera.right = mapHeight * aspect;
     mapCamera.updateProjectionMatrix();
     renderer.setSize(viewWidth, viewHeight, false);
+    post.setSize(viewWidth, viewHeight, renderer.getPixelRatio());
     request();
   }
 
@@ -334,6 +341,7 @@ export function mountExploration(
       Math.min(devicePixelRatio || 1, { low: 0.75, medium: 1, high: 1.55 }[next]),
     );
     refreshShadows();
+    post.setQuality(next);
     environment.setQuality(next);
     resize();
   }
@@ -965,6 +973,8 @@ export function mountExploration(
       const parked = { ...actor, ...parkedBicycle, y: outdoor.groundHeight(parkedBicycle.x, parkedBicycle.z), heading: Math.PI * .51 };
       bicycle.update(transport === "bicycle" ? actor : parked, transport === "bicycle" ? speed : 0, time);
       activities.update(suspended ? 0 : time, actor, reduceMotion());
+      const insight = signature.update(suspended ? 0 : time, actor, visualState?.darkness ?? 0, reduceMotion(), !isOverview && !photoMode && !suspended);
+      if (insight !== null) events.insight(insight);
     }
     if (!suspended || initial) aim(time, now);
     const viewCamera = isOverview ? mapCamera : camera;
@@ -976,7 +986,8 @@ export function mountExploration(
     }
     const paint = ms();
     try {
-      renderer.render(scene, viewCamera);
+      post.setAtmosphere(interior ? 0 : visualState?.darkness ?? 0, Boolean(interior));
+      post.render(viewCamera);
     } catch {
       contextLost = true;
       audio.pause(true);
@@ -1296,6 +1307,10 @@ export function mountExploration(
     quality: (next) => {
       if (next !== profile) changeQuality(next);
     },
+    insights: (collected) => {
+      signature.collect(collected);
+      request();
+    },
     destroy: () => {
       disposed = true;
       captureFrame?.(null);
@@ -1320,6 +1335,8 @@ export function mountExploration(
       audio.destroy();
       routeMarker.geometry.dispose();
       routeMarker.material.dispose();
+      post.dispose();
+      signature.dispose();
       renderer.dispose();
     },
   };

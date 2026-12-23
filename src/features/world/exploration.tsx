@@ -22,7 +22,9 @@ import {
   Play,
   RotateCcw,
   Settings2,
+  Sparkles,
   Sun,
+  Trophy,
   Volume2,
   X,
 } from "lucide-react";
@@ -36,6 +38,10 @@ import {
   type ReactNode,
 } from "react";
 import { personal } from "@/data/personal";
+import { achievements } from "@/data/achievements";
+import { experience } from "@/data/experience";
+import { research } from "@/data/research";
+import { insightFacts } from "./town-insights";
 import {
   locations,
   locationFromHash,
@@ -82,6 +88,8 @@ const CampusPassport = dynamic(() => import("./exploration-guidebook").then((mod
 const TownActivityPanel = dynamic(() => import("./town-activity-panel").then((module) => module.TownActivityPanel));
 const preferenceKey = "campus-exploration-preferences";
 const arrivalKey = "campus-arrival-seen";
+const insightsKey = "town-insights";
+const welcomeKey = "campus-welcome";
 const progressKey = "campus-visited-places";
 const discoveryKey = "campus-discovered-exhibits";
 const journeyKey = "campus-visitor-journey";
@@ -180,6 +188,10 @@ export function Exploration({
   const [mapSection, setMapSection] = useState<"places" | "tours">("places");
   const [running, setRunning] = useState(false);
   const [hasFullscreen, setHasFullscreen] = useState(false);
+  const [insights, setInsights] = useState<number[]>([]);
+  const [insightCard, setInsightCard] = useState<number | "summary" | null>(null);
+  const [welcome, setWelcome] = useState(false);
+  const insightsRef = useRef<number[]>([]);
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -337,6 +349,13 @@ export function Exploration({
           discoveredRef.current = entries;
           setDiscovered(entries);
         }
+        const storedInsights: unknown = JSON.parse(readSaved(insightsKey) ?? "null");
+        if (Array.isArray(storedInsights)) {
+          const known = insightFacts.map((_, index) => index).filter((index) => storedInsights.includes(index));
+          insightsRef.current = known;
+          setInsights(known);
+        }
+        if (sessionStorage.getItem(welcomeKey) !== "seen") setWelcome(true);
         const purpose = readSaved(journeyKey);
         if (purpose === "recruiter" || purpose === "client" || purpose === "research") setJourney(purpose);
         if (sessionStorage.getItem("exploration-guide") === "hidden") setGuide(false);
@@ -473,6 +492,14 @@ export function Exploration({
             transport: setTransport,
             activity: (id) => show({ type: "activity", id }),
             feedback: showFeedback,
+            insight: (index) => {
+              if (insightsRef.current.includes(index)) return;
+              const next = [...insightsRef.current, index];
+              insightsRef.current = next;
+              setInsights(next);
+              writeSaved(insightsKey, JSON.stringify(next));
+              setInsightCard(index);
+            },
             route: (update) => {
               setRoute(update);
               const progress = tourRef.current;
@@ -499,6 +526,16 @@ export function Exploration({
       scene.current = null;
     };
   }, [attempt, readPlace, show, showFeedback, stations, recordExhibit, recordVisit, updateTour]);
+
+  useEffect(() => {
+    if (status === "ready") scene.current?.insights(insightsRef.current);
+  }, [status]);
+
+  useEffect(() => {
+    if (typeof insightCard !== "number") return;
+    const timer = setTimeout(() => setInsightCard(null), 11000);
+    return () => clearTimeout(timer);
+  }, [insightCard]);
 
   useEffect(() => {
     if (status === "ready") {
@@ -783,6 +820,98 @@ export function Exploration({
             )}
             {room && <span className={styles.indoorLabel}>{roomInfo?.name}</span>}
           </button>
+          {!overview && !photoMode && (
+            <button
+              className={styles.huntChip}
+              type="button"
+              onClick={() => setInsightCard((current) => (current === "summary" ? null : "summary"))}
+              aria-label={`Insight Hunt: ${insights.length} of ${insightFacts.length} collected`}
+              data-complete={insights.length === insightFacts.length || undefined}
+            >
+              <Sparkles size={15} aria-hidden />
+              <span>Insight Hunt</span>
+              <b>{insights.length}/{insightFacts.length}</b>
+              <i style={{ "--progress": `${(insights.length / insightFacts.length) * 100}%` } as CSSProperties} aria-hidden />
+            </button>
+          )}
+          {insightCard !== null && !photoMode && (
+            <section className={styles.insightCard} aria-live="polite" aria-label={insightCard === "summary" ? "Insight Hunt" : "Insight discovered"}>
+              <button type="button" className={styles.insightClose} onClick={() => setInsightCard(null)} aria-label="Close insight">
+                <X size={16} />
+              </button>
+              {insightCard === "summary" ? (
+                <>
+                  <p className={styles.insightKicker}><Sparkles size={13} aria-hidden /> Insight Hunt</p>
+                  <h2>{insights.length === insightFacts.length ? "Campus decoded" : "Find the glowing beams"}</h2>
+                  <p>
+                    Ten cyan light beams mark insights hidden in every district: the plaza, technology,
+                    academic, business, recreation, waterfront and the highlands. Walk into one to learn
+                    something about {personal.firstName}&apos;s work.
+                  </p>
+                  <div className={styles.insightProgress} aria-hidden>
+                    <span style={{ width: `${(insights.length / insightFacts.length) * 100}%` }} />
+                  </div>
+                  {insights.length > 0 && (
+                    <ul className={styles.insightList}>
+                      {insights.map((index) => (
+                        <li key={index}>
+                          <button type="button" onClick={() => setInsightCard(index)}>
+                            <Check size={13} aria-hidden /> {insightFacts[index].kicker}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {insights.length > 0 && (
+                    <button
+                      type="button"
+                      className={styles.insightReset}
+                      onClick={() => {
+                        insightsRef.current = [];
+                        setInsights([]);
+                        writeSaved(insightsKey, "[]");
+                        scene.current?.insights([]);
+                      }}
+                    >
+                      <RotateCcw size={13} aria-hidden /> Restart the hunt
+                    </button>
+                  )}
+                </>
+              ) : (
+                <>
+                  <p className={styles.insightKicker}>
+                    <Sparkles size={13} aria-hidden /> Insight {insights.indexOf(insightCard) + 1} of {insightFacts.length} · {insightFacts[insightCard].kicker}
+                  </p>
+                  <h2>{insightFacts[insightCard].title}</h2>
+                  <p>{insightFacts[insightCard].body}</p>
+                  <div className={styles.insightProgress} aria-hidden>
+                    <span style={{ width: `${(insights.length / insightFacts.length) * 100}%` }} />
+                  </div>
+                  {insights.length === insightFacts.length ? (
+                    <div className={styles.insightComplete}>
+                      <Trophy size={18} aria-hidden />
+                      <div>
+                        <strong>Campus decoded — every insight found.</strong>
+                        <span>You now know {personal.firstName} better than most interviewers do.</span>
+                      </div>
+                    </div>
+                  ) : null}
+                  <div className={styles.insightActions}>
+                    {insights.length === insightFacts.length ? (
+                      <>
+                        <Link href="/resume" prefetch={false} className={styles.insightPrimary}>View résumé <ArrowUpRight size={14} aria-hidden /></Link>
+                        <Link href="/portfolio#contact" prefetch={false}>Get in touch</Link>
+                      </>
+                    ) : insightFacts[insightCard].href ? (
+                      <Link href={insightFacts[insightCard].href!} prefetch={false} className={styles.insightPrimary}>
+                        {insightFacts[insightCard].cta} <ArrowUpRight size={14} aria-hidden />
+                      </Link>
+                    ) : null}
+                  </div>
+                </>
+              )}
+            </section>
+          )}
           {(arrival || film) && !tour && (
             <section className={styles.arrival} aria-label="Campus introduction">
               <Film size={17} aria-hidden />
@@ -1018,7 +1147,56 @@ export function Exploration({
         </>
       )}
 
-      {status !== "ready" && (
+      {welcome && status !== "unavailable" && (
+        <div className={styles.welcome} role="dialog" aria-modal="false" aria-labelledby="welcome-title">
+          <div className={styles.welcomeCard}>
+            <p className={styles.welcomeKicker}>
+              <span className={styles.welcomeDot} aria-hidden /> Welcome to the Engineering Campus
+            </p>
+            <h2 id="welcome-title">{personal.name}</h2>
+            <p className={styles.welcomeRole}>{personal.headline}</p>
+            <p className={styles.welcomeIntro}>{personal.intro}</p>
+            <dl className={styles.welcomeStats}>
+              <div><dt>Roles</dt><dd>{experience.length}</dd></div>
+              <div><dt>Papers</dt><dd>{research.length}</dd></div>
+              <div><dt>Awards</dt><dd>{achievements.length}</dd></div>
+              <div><dt>Buildings</dt><dd>{locations.length}</dd></div>
+            </dl>
+            <ul className={styles.welcomeFeatures} aria-label="Things to do">
+              <li><MapPin size={14} aria-hidden /> Walk into {locations.length} portfolio buildings</li>
+              <li><Sparkles size={14} aria-hidden /> Collect {insightFacts.length} insight orbs</li>
+              <li><Trophy size={14} aria-hidden /> Shoot hoops and take penalties</li>
+              <li><Navigation size={14} aria-hidden /> Ride the shuttle or a bicycle</li>
+              <li><Sun size={14} aria-hidden /> Change the time and weather</li>
+              <li><Camera size={14} aria-hidden /> Take photos of the campus</li>
+            </ul>
+            <div className={styles.welcomeActions}>
+              <button
+                type="button"
+                className={styles.welcomePrimary}
+                disabled={status !== "ready"}
+                onClick={() => {
+                  setWelcome(false);
+                  try { sessionStorage.setItem(welcomeKey, "seen"); } catch { /* Storage may be blocked. */ }
+                  canvas.current?.focus({ preventScroll: true });
+                }}
+              >
+                {status === "ready" ? <>Enter the world <ArrowUpRight size={16} aria-hidden /></> : "Building the campus…"}
+              </button>
+              <Link href="/portfolio" prefetch={false} className={styles.welcomeSecondary}>
+                Recruiter fast-track
+              </Link>
+              <Link href="/resume" prefetch={false} className={styles.welcomeSecondary}>
+                <Download size={15} aria-hidden /> Résumé
+              </Link>
+            </div>
+            <p className={styles.welcomeHint}>
+              <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to move · drag to look · <kbd>M</kbd> for the map
+            </p>
+          </div>
+        </div>
+      )}
+      {status !== "ready" && !(welcome && status === "loading") && (
         <div className={styles.statusCard} role="status">
           <span className={styles.loadingMark}><Image src="/images/brand/mark-light.png" alt="" width={32} height={31} /></span>
           <p>

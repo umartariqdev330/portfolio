@@ -1,16 +1,14 @@
 import { ChatLauncher } from "@/components/chat/chat-launcher";
+import { City } from "@/features/city/city";
 import { getExplorationContent } from "@/features/world/exploration-content";
-import { Exploration } from "@/features/world/exploration";
-import { buildKnowledge } from "@/features/world/exploration-knowledge";
 import { hasResume } from "@/lib/resume";
 
 export default async function HomePage() {
-  const { stations, panels, repositories, projectConnections } = await getExplorationContent();
+  const { panels, repositories } = await getExplorationContent();
   return (
-    <Exploration
-      stations={stations}
+    <City
       panels={panels}
-      knowledge={buildKnowledge(repositories, projectConnections)}
+      repos={repositories.slice(0, 6)}
       resume={hasResume()}
       assistant={process.env.GEMINI_API_KEY ? <ChatLauncher compact /> : null}
     />

@@ -10,6 +10,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Every screen corner is taken by the campus HUD, so the dev badge would cover the minimap.
+  // Compile and runtime errors are still surfaced in development.
+  devIndicators: false,
   // Blog posts are .mdx files under src/app/blog/<slug>/page.mdx
   pageExtensions: ["ts", "tsx", "mdx"],
   images: { formats: ["image/avif", "image/webp"] },

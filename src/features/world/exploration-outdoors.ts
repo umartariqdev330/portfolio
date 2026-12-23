@@ -129,13 +129,13 @@ function locationEntrances() {
 export const outdoorEntrances = locationEntrances();
 
 const colors = {
-  forest: "#294d40",
-  framing: "#6d7761",
-  glazing: "#6a9189",
-  patina: "#acc0a3",
-  backdrop: "#263e35",
-  pale: "#e6cb9c",
-  stone: "#c49e75",
+  forest: "#1f3b37",
+  framing: "#4c5761",
+  glazing: "#7ea7c1",
+  patina: "#b7c6be",
+  backdrop: "#1d2930",
+  pale: "#e8e3d9",
+  stone: "#beb7ac",
   cedar: "#936348",
 };
 

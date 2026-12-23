@@ -957,6 +957,20 @@
   }
 }
 
+/* Below ~1000px the centred controls guide collides with the bottom-right tool row
+   (and the minimap on the left), so lift it above them and keep door prompts clear of it. */
+@media (min-width: 471px) and (max-width: 1000px) {
+  .guide {
+    bottom: calc(max(var(--edge), env(safe-area-inset-bottom)) + 54px);
+    left: auto;
+    right: var(--edge);
+    translate: none;
+  }
+  .exploration:has(> .guide) > .prompt {
+    bottom: calc(var(--edge) + 112px);
+  }
+}
+
 @media (max-height: 790px) {
   .mapDialog > .mapArt {
     max-height: 205px;
@@ -1213,5 +1227,528 @@
   .secondary,
   .icon {
     transition: none;
+  }
+}
+
+/* ───────────────────────── Modern glass skin ─────────────────────────
+   Appended last so it restyles the HUD without touching layout rules above. */
+.exploration {
+  --glass-dark: rgba(12, 20, 26, 0.72);
+  --glass-dark-hover: rgba(24, 38, 48, 0.86);
+  --glass-light: rgba(250, 251, 250, 0.8);
+  --glass-line: rgba(255, 255, 255, 0.16);
+  --glass-line-light: rgba(255, 255, 255, 0.75);
+  --accent-cyan: #3fd0ee;
+  --accent-gold: #ffcf7a;
+  --hud-shadow: 0 10px 34px rgba(6, 14, 20, 0.28);
+  --ink: #13212a;
+  --hud: #0d1a21;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+.exploration :is(a, button, [role="button"]):focus-visible {
+  outline: 2px solid var(--accent-cyan);
+}
+.atmosphere {
+  background: linear-gradient(180deg, rgba(8, 18, 24, 0.22), transparent 18%, transparent 74%, rgba(8, 18, 24, 0.26));
+}
+.identity,
+.quick,
+.minimap {
+  background: var(--glass-light);
+  border: 1px solid var(--glass-line-light);
+  border-radius: 14px;
+  box-shadow: var(--hud-shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+.identity {
+  border-bottom: 1px solid var(--glass-line-light);
+}
+.identity p {
+  color: #3c6b7a;
+}
+.monogram {
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0c2730, #12505f);
+  box-shadow: inset 0 0 0 1px rgba(63, 208, 238, 0.45);
+}
+.quick:hover,
+.minimap:hover {
+  background: rgba(255, 255, 255, 0.94);
+}
+.secondary,
+.icon,
+.guide,
+.prompt,
+.destination,
+.townFeedback {
+  color: #f2f7f8;
+  background: var(--glass-dark);
+  border: 1px solid var(--glass-line);
+  border-radius: 12px;
+  box-shadow: var(--hud-shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+}
+.secondary:hover,
+.icon:hover,
+.icon[aria-pressed="true"] {
+  background: var(--glass-dark-hover);
+  border-color: rgba(63, 208, 238, 0.55);
+}
+.guide kbd {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+}
+.mapLabel kbd {
+  background: rgba(19, 33, 42, 0.08);
+}
+
+/* Insight Hunt progress chip, under the identity card. */
+.huntChip {
+  position: absolute;
+  z-index: 2;
+  top: calc(max(var(--edge), env(safe-area-inset-top)) + 64px);
+  left: var(--edge);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 12px 0 10px;
+  overflow: hidden;
+  color: #eafaff;
+  font-size: 12px;
+  font-weight: 650;
+  background: var(--glass-dark);
+  border: 1px solid rgba(63, 208, 238, 0.4);
+  border-radius: 999px;
+  box-shadow: var(--hud-shadow), 0 0 22px rgba(63, 208, 238, 0.18);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.huntChip svg {
+  color: var(--accent-cyan);
+}
+.huntChip b {
+  font: 700 11px/1 var(--mono);
+  color: var(--accent-gold);
+}
+.huntChip i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: var(--progress);
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold));
+  transition: width 0.5s ease;
+}
+.huntChip:hover {
+  background: var(--glass-dark-hover);
+}
+.huntChip[data-complete] {
+  border-color: rgba(255, 207, 122, 0.7);
+}
+
+/* Insight card: right side, under the shortcuts. */
+.insightCard {
+  position: absolute;
+  z-index: 4;
+  top: calc(max(var(--edge), env(safe-area-inset-top)) + 64px);
+  right: var(--edge);
+  width: min(370px, calc(100vw - 2 * var(--edge)));
+  max-height: calc(100% - 210px);
+  overflow: auto;
+  padding: 18px 18px 16px;
+  color: #eef6f8;
+  background: linear-gradient(160deg, rgba(14, 30, 38, 0.9), rgba(10, 18, 24, 0.9));
+  border: 1px solid rgba(63, 208, 238, 0.35);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(4, 10, 14, 0.45), 0 0 40px rgba(63, 208, 238, 0.12);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  animation: insightIn 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+@keyframes insightIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+}
+.insightCard h2 {
+  margin: 8px 28px 8px 0;
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.insightCard > p:not(.insightKicker) {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #c4d5da;
+}
+.insightKicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font: 600 10px/1.3 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+}
+.insightClose {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: #c4d5da;
+  border-radius: 8px;
+}
+.insightClose:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.insightProgress {
+  height: 4px;
+  margin: 14px 0 4px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.insightProgress span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold));
+  transition: width 0.5s ease;
+}
+.insightList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.insightList button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  font-size: 11px;
+  color: #dff4f8;
+  border: 1px solid rgba(63, 208, 238, 0.3);
+  border-radius: 99px;
+}
+.insightList button:hover {
+  background: rgba(63, 208, 238, 0.12);
+}
+.insightReset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 11px;
+  color: #93aab1;
+}
+.insightComplete {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: var(--accent-gold);
+  background: rgba(255, 207, 122, 0.1);
+  border: 1px solid rgba(255, 207, 122, 0.35);
+}
+.insightComplete strong,
+.insightComplete span {
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.insightComplete span {
+  color: #e9dcc0;
+}
+.insightActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.insightActions:empty {
+  display: none;
+}
+.insightActions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 13px;
+  font-size: 12px;
+  font-weight: 650;
+  color: #eef6f8;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+}
+.insightActions a:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.insightActions .insightPrimary {
+  color: #062029;
+  border-color: transparent;
+  background: linear-gradient(135deg, #5fe3fb, #3fbfe0);
+}
+.insightActions .insightPrimary:hover {
+  background: linear-gradient(135deg, #85ecff, #52cdea);
+}
+
+/* Welcome: a glass card over the live, softly blurred campus. */
+.welcome {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: var(--edge);
+  overflow: auto;
+  background:
+    radial-gradient(120% 90% at 50% 10%, rgba(10, 30, 40, 0.28), rgba(5, 12, 16, 0.72)),
+    rgba(6, 14, 18, 0.25);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: welcomeFade 0.6s ease;
+}
+@keyframes welcomeFade {
+  from {
+    opacity: 0;
+  }
+}
+.welcomeCard {
+  position: relative;
+  width: min(640px, 100%);
+  padding: clamp(22px, 4vw, 40px);
+  color: #eef6f8;
+  background: linear-gradient(155deg, rgba(16, 34, 44, 0.86), rgba(8, 15, 20, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  animation: welcomeRise 0.7s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.welcomeCard::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20% auto auto;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(63, 208, 238, 0.22), transparent 68%);
+  pointer-events: none;
+}
+@keyframes welcomeRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+.welcomeKicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 600 11px/1.3 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+}
+.welcomeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 0 4px rgba(63, 208, 238, 0.2), 0 0 16px var(--accent-cyan);
+  animation: welcomePulse 2s ease-in-out infinite;
+}
+@keyframes welcomePulse {
+  50% {
+    box-shadow: 0 0 0 7px rgba(63, 208, 238, 0.08), 0 0 22px var(--accent-cyan);
+  }
+}
+.welcomeCard h2 {
+  margin: 14px 0 6px;
+  font-size: clamp(30px, 5.4vw, 46px);
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  background: linear-gradient(100deg, #ffffff 30%, #9ee9fb 70%, #ffd89a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.welcomeRole {
+  margin: 0;
+  font-size: clamp(14px, 2vw, 16px);
+  font-weight: 600;
+  color: #cfe6ec;
+}
+.welcomeIntro {
+  margin: 12px 0 0;
+  max-width: 54ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #a9bec4;
+}
+.welcomeStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 22px 0 0;
+}
+.welcomeStats div {
+  padding: 12px 12px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.welcomeStats dt {
+  font: 600 10px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8ba6ad;
+}
+.welcomeStats dd {
+  margin: 6px 0 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+.welcomeFeatures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.welcomeFeatures li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #d6e6ea;
+}
+.welcomeFeatures svg {
+  flex: none;
+  color: var(--accent-cyan);
+}
+.welcomeActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+.welcomePrimary,
+.welcomeSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 650;
+  border-radius: 12px;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.welcomePrimary {
+  color: #04202a;
+  background: linear-gradient(135deg, #6ae6fc, #33bde0);
+  box-shadow: 0 10px 30px rgba(63, 208, 238, 0.35);
+}
+.welcomePrimary:not(:disabled):hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #8cefff, #4acbea);
+}
+.welcomePrimary:disabled {
+  color: #b8d3da;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+.welcomeSecondary {
+  color: #eef6f8;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.welcomeSecondary:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+.welcomeHint {
+  margin: 18px 0 0;
+  font-size: 12px;
+  color: #7f979e;
+}
+.welcomeHint kbd {
+  margin-right: 3px;
+  padding: 2px 5px;
+  font: 600 10px/1 var(--mono);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+.exploration[data-photo="true"] > :is(.huntChip, .insightCard) {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .welcomeStats {
+    gap: 6px;
+  }
+  .welcomeStats div {
+    padding: 9px 8px 8px;
+  }
+  .welcomeStats dt {
+    font-size: 8px;
+  }
+  .welcomeStats dd {
+    font-size: 20px;
+  }
+  .welcomeIntro {
+    font-size: 13px;
+  }
+  .welcomeSecondary {
+    padding: 0 12px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .welcomeFeatures {
+    grid-template-columns: 1fr;
+  }
+  .welcomePrimary {
+    flex: 1 1 100%;
+  }
+  .welcomeSecondary {
+    flex: 1;
+  }
+  .huntChip span {
+    display: none;
+  }
+  .insightCard {
+    top: auto;
+    bottom: calc(max(var(--edge), env(safe-area-inset-bottom)) + 120px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome,
+  .welcomeCard,
+  .insightCard,
+  .welcomeDot {
+    animation: none;
+  }
+}
+@media (pointer: coarse) {
+  .welcomeHint {
+    display: none;
   }
 }

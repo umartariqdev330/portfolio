@@ -30,20 +30,20 @@ const roadCurbs = [
 ];
 
 const colors = {
-  road: "#777b6d",
-  parking: "#8e8a76",
-  stone: "#c7b18a",
-  paving: "#dcc7a0",
-  joints: "#c6b494",
-  border: "#b39872",
-  ink: "#35483d",
-  steel: "#829087",
+  road: "#5b6168",
+  parking: "#787d83",
+  stone: "#c8c3b9",
+  paving: "#dddad2",
+  joints: "#c3beb4",
+  border: "#a8a398",
+  ink: "#26303a",
+  steel: "#8a939b",
   wood: "#946849",
   brass: "#b98b5d",
-  paint: "#e5d8b7",
+  paint: "#ecebe6",
   leaf: "#798453",
   petal: "#c59170",
-  canvas: "#c3a37c",
+  canvas: "#cdc5b8",
 };
 
 function makeWayfinding() {

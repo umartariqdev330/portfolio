@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type Ref } from "react";
+import { useId, useState, type Ref } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Maximize2, Minus, Plus } from "lucide-react";
 import type { LocationId } from "./locations";
 import type { RouteUpdate } from "./exploration-types";
@@ -27,6 +27,7 @@ export function TownMap({ marker, selected, route, visited, choose, district, se
   seen?: readonly TownDistrict[];
   playerVisible?: boolean;
 }) {
+  const clip = `town-map-clip${useId().replace(/[^\w-]/g, "")}`;
   const [zoom, setZoom] = useState(1);
   const [center, setCenter] = useState(home);
   const width = 207 / zoom, height = 161 / zoom;
@@ -48,8 +49,11 @@ export function TownMap({ marker, selected, route, visited, choose, district, se
         aria-label={choose ? "World map landmarks" : undefined}>
         <rect x={-110} y={-96} width={220} height={174} rx={7} fill="#dce2c9" />
         <rect x={-100} y={-86} width={200} height={154} rx={4} fill="#cbd4b6" stroke="#a8ba9f" />
-        <path d="M47-86H100V-49L84-50 77-54 60-46 43-54Z" fill="#aabda4" />
-        <path d="M48-83 62-74 81-82 97-73M55-89 64-80 80-87 106-79M59-64 70-65 86-72 100-66" fill="none" stroke="#9aaf96" strokeWidth="1.25" />
+        <clipPath id={clip}><rect x={-100} y={-86} width={200} height={154} rx={4} /></clipPath>
+        <g clipPath={`url(#${clip})`}>
+          <path d="M47-86H100V-49L84-50 77-54 60-46 43-54Z" fill="#aabda4" />
+          <path d="M48-83 62-74 81-82 97-73M55-89 64-80 80-87 106-79M59-64 70-65 86-72 100-66" fill="none" stroke="#9aaf96" strokeWidth="1.25" />
+        </g>
         <polygon points={lake} fill="#80a9a2" stroke="#f2e7c9" strokeWidth="1.1" />
         <path d="M-36-20H34V21H-35V-20M-35-7.4H35M-14.3-7.4V21M11.5-7.4V21M4 21V33" stroke="#f0e8cd" strokeWidth="3.2" fill="none" />
         <path d="M-11 0h17q5 0 4 3l-6 2h-13q-5-2-2-5Z" fill="#80a9a2" />
@@ -99,7 +103,7 @@ export function TownMap({ marker, selected, route, visited, choose, district, se
           <circle r="3.5" fill="#fff9e4" stroke="#223b2b" strokeWidth=".66" />
           <path d="M0-2.65 2 1.9 0 1.02-2 1.9Z" fill="#284c37" />
         </g>
-        <text x="93" y="-79" textAnchor="middle" fontSize="4.8" fontWeight="790" fill="#324a3b">N</text>
+        <text x="-93" y="-78" textAnchor="middle" fontSize="4.8" fontWeight="790" fill="#324a3b" aria-hidden="true">N</text>
       </svg>
   );
   if (!choose) return art;

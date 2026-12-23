@@ -12,10 +12,10 @@ type Instance = { matrix: Matrix4; color: Color };
 export type BuildingBatches = Map<`${Layer}/${Model}`, Instance[]>;
 
 export const masonry = {
-  lime: "#e5d8bb", cream: "#f4e5c4", buff: "#c6a685", ochre: "#b88e57", brass: "#bc9663",
-  slate: "#486567", shadow: "#384e4c", glass: "#86b6b7", brightGlass: "#adc8be", blue: "#668a95",
-  evergreen: "#365751", patina: "#6c956e", leaf: "#8e9c65", cedar: "#914f39", timber: "#745342",
-  brick: "#ad6e55", terracotta: "#bd7959", limePink: "#d3a18d", lead: "#536969", walkway: "#ba9f79",
+  lime: "#e8e9e4", cream: "#f6f5f0", buff: "#c2bcb1", ochre: "#c49a6c", brass: "#bc9663",
+  slate: "#3b4651", shadow: "#2b343c", glass: "#8ab4cc", brightGlass: "#bdd7e4", blue: "#5d84a1",
+  evergreen: "#23403b", patina: "#6c956e", leaf: "#8e9c65", cedar: "#a0704d", timber: "#745342",
+  brick: "#b4846a", terracotta: "#c48a68", limePink: "#d8c4b6", lead: "#45515b", walkway: "#c6c0b4",
   darkSoil: "#68533f", amber: "#eccd83",
 } as const;
 

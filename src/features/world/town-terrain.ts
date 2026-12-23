@@ -15,10 +15,10 @@ type Part = [x: number, y: number, z: number, sx: number, sy: number, sz: number
 type Surface = { vertices: number[]; colors: number[]; index: number[] };
 const makeSurface = (): Surface => ({ vertices: [], colors: [], index: [] });
 
-const dark = new Color("#698274");
-const grass = new Color("#a9ad77");
-const stone = new Color("#c2b088");
-const shore = new Color("#aea278");
+const dark = new Color("#58795f");
+const grass = new Color("#8fb26c");
+const stone = new Color("#c9c4b8");
+const shore = new Color("#b8b292");
 const shade = new Color();
 
 function surfaceMesh(surface: Surface, material: MeshStandardMaterial) {
@@ -89,7 +89,7 @@ function terrainTiles(group: Group) {
 export function createTownTerrain() {
   const group = new Group();
   group.name = "Town streets, waterfront and highlands";
-  const surroundings = new Mesh(new PlaneGeometry(465, 465), new MeshStandardMaterial({ color: "#9baa85", roughness: 1 }));
+  const surroundings = new Mesh(new PlaneGeometry(465, 465), new MeshStandardMaterial({ color: "#76975f", roughness: 1 }));
   surroundings.rotation.x = -Math.PI / 2;
   surroundings.position.set(0, -1.84, -10);
   group.add(surroundings);
@@ -136,9 +136,9 @@ export function createTownTerrain() {
       const dx = to.x - from.x, dz = to.z - from.z;
       const length = Math.hypot(dx, dz);
       const street = route.kind === "street";
-      if (street) strip(roads, from, to, route.width + 2.8, .014, "#d5c8a7");
+      if (street) strip(roads, from, to, route.width + 2.8, .014, "#cfcbc1");
       const isBridge = route.id.endsWith("bridge");
-      strip(roads, from, to, route.width, .033, street ? "#707876" : isBridge ? "#99734f" : route.kind === "trail" ? "#c3ab7a" : "#dfcfab");
+      strip(roads, from, to, route.width, .033, street ? "#596067" : isBridge ? "#99734f" : route.kind === "trail" ? "#c3ab7a" : "#e1ded6");
       if (!street) continue;
       const segment = (at: number) => ({ x: from.x + (dx * at) / length, z: from.z + (dz * at) / length });
       for (let step = 2; step + 1.5 < length; step += 5.2) {
@@ -213,7 +213,7 @@ export function createTownTerrain() {
   group.add(surfaceMesh(marks, new MeshStandardMaterial({ vertexColors: true, roughness: .94 })));
   instances(new BoxGeometry(), new MeshStandardMaterial({ vertexColors: false, roughness: .83 }), bridgeTimbers);
   instances(new BoxGeometry(), new MeshStandardMaterial({ roughness: .9 }), furnishings);
-  instances(new BoxGeometry(), new MeshStandardMaterial({ color: "#3f574e", roughness: .73 }), lampPoles);
+  instances(new BoxGeometry(), new MeshStandardMaterial({ color: "#2b333a", roughness: .5, metalness: .35 }), lampPoles);
   const glow = new MeshStandardMaterial({ color: "#dbc38d", emissive: "#ffc582", emissiveIntensity: .13 });
   instances(new BoxGeometry(), glow, lampHeads);
 
@@ -222,7 +222,7 @@ export function createTownTerrain() {
   const water = makeSurface();
   const waterY = -.59;
   const rays = 84, rings = 10;
-  const centerTint = new Color("#477f76"), edgeTint = new Color("#729684");
+  const centerTint = new Color("#2c7889"), edgeTint = new Color("#5b9ea3");
   for (let i = 0; i <= rings; i++) {
     for (let ray = 0; ray <= rays; ray++) {
       const heading = (ray / rays) * Math.PI * 2;

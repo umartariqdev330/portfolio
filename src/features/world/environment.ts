@@ -74,14 +74,14 @@ export function createCampusEnvironment({ walkable = false }: { walkable?: boole
     cone: new THREE.ConeGeometry(0.5, 1, 8),
   };
 
-  const stone = "#dbc5a6";
-  const paving = "#e6d7bd";
-  const mortar = "#b6a081";
-  const wood = "#9e6245";
-  const metal = "#44534a";
-  const cream = "#f4e2bb";
-  const foliage = ["#677b47", "#7f8a50", "#526842", "#98a060", "#426153", "#73865d"];
-  const flowers = ["#c47e50", "#d4a354", "#e6c47f", "#e4d4a9", "#9c6e68"];
+  const stone = "#d6d2c9";
+  const paving = "#e4e1d9";
+  const mortar = "#aaa59b";
+  const wood = "#a6764f";
+  const metal = "#2f383f";
+  const cream = "#f5f3ed";
+  const foliage = ["#4f7d45", "#6b9550", "#3f6a3f", "#86a85a", "#2f5a48", "#5f8a58"];
+  const flowers = ["#e07a5f", "#f2b84b", "#f4d6a0", "#f7f1e3", "#b56576"];
 
   function obstacle(x: number, z: number, width: number, depth: number, height: number) {
     if (!walkable) return;
